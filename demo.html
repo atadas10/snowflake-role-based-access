@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#07100c">
-    <title>SnowGuard Demo Workspace</title>
+    <title>SnowGuard | Access Management</title>
     <style>
         :root {
             color-scheme: dark;
@@ -379,10 +379,10 @@
             </nav>
             <div class="sidebar-spacer"></div>
             <div class="workspace-card">
-                <div class="workspace-head"><span class="live-dot"></span> Sample workspace</div>
-                <p>Product &amp; sales sample data<br>Session workspace · clears on exit</p>
+                <div class="workspace-head"><span class="live-dot"></span> Sales Analytics</div>
+                <p>Product &amp; sales access<br>Preview workspace · clears on exit</p>
             </div>
-            <div class="sidebar-footer"><span>SnowGuard Demo</span><span>v1.0</span></div>
+            <div class="sidebar-footer"><span>SnowGuard Workspace</span><span>v1.0</span></div>
         </aside>
 
         <div class="main-area">
@@ -390,8 +390,8 @@
                 <div class="breadcrumbs"><a class="back-link" href="index.html">SnowGuard</a><span>›</span><strong id="currentCrumb">Overview</strong></div>
                 <div class="top-actions">
                     <label class="search-wrap"><span class="search-icon">⌕</span><input class="global-search" id="globalSearch" type="search" placeholder="Search assets or roles" aria-label="Search assets or roles"></label>
-                    <span class="env-pill"><span class="live-dot"></span> DEMO ENVIRONMENT</span>
-                    <span class="avatar" title="Demo user">SG</span>
+                    <span class="env-pill"><span class="live-dot"></span> SALES ANALYTICS</span>
+                    <span class="avatar" title="Workspace user">SG</span>
                     <button class="btn signout-btn small" id="signOut" type="button">Sign out</button>
                 </div>
             </header>
@@ -400,12 +400,12 @@
                 <section class="page-view active" data-page="overview">
                     <div class="page-heading">
                         <div><div class="eyebrow">Security workspace / Overview</div><h1>Access at a glance</h1><p>Monitor role assignments, data access, and recent governance activity.</p></div>
-                        <div class="heading-actions"><button class="btn secondary" id="resetDemo" type="button">↻ Reset sample data</button><button class="btn" type="button" data-go="add">＋ New permission</button></div>
+                        <div class="heading-actions"><button class="btn secondary" id="resetDemo" type="button">↻ Reset workspace</button><button class="btn" type="button" data-go="add">＋ New permission</button></div>
                     </div>
-                    <div class="session-notice">You’re exploring a sample environment. Actions update this session’s metadata and audit trail; changes clear when you sign out or reload.</div>
+                    <div class="session-notice">Preview workspace · Actions update temporary access records and the audit trail. Changes clear when you sign out or reload.</div>
                     <div class="metric-grid">
                         <article class="metric-card"><div class="metric-top"><span>Active permissions</span><span class="metric-icon">▤</span></div><div class="metric-value" id="statActive">—</div><div class="metric-foot"><span class="positive">●</span> currently effective</div></article>
-                        <article class="metric-card"><div class="metric-top"><span>Roles in scope</span><span class="metric-icon">♙</span></div><div class="metric-value" id="statRoles">—</div><div class="metric-foot">across the sample workspace</div></article>
+                        <article class="metric-card"><div class="metric-top"><span>Roles in scope</span><span class="metric-icon">♙</span></div><div class="metric-value" id="statRoles">—</div><div class="metric-foot">across this workspace</div></article>
                         <article class="metric-card"><div class="metric-top"><span>Protected assets</span><span class="metric-icon">◈</span></div><div class="metric-value" id="statAssets">—</div><div class="metric-foot">unique tables in metadata</div></article>
                         <article class="metric-card"><div class="metric-top"><span>Audit events</span><span class="metric-icon">◷</span></div><div class="metric-value" id="statEvents">—</div><div class="metric-foot">recorded in this browser</div></article>
                     </div>
@@ -416,7 +416,7 @@
                             <div class="chart-legend"><span class="legend-item"><span class="legend-dot"></span>Grants</span><span class="legend-item"><span class="legend-dot secondary"></span>Revokes</span></div>
                         </section>
                         <section class="panel">
-                            <div class="panel-heading"><div><h2>Permissions by role</h2><p>Current active assignments</p></div><span class="demo-status">LIVE DEMO</span></div>
+                            <div class="panel-heading"><div><h2>Permissions by role</h2><p>Current active assignments</p></div><span class="demo-status">ACTIVE ROLES</span></div>
                             <div class="role-list" id="roleSummary"></div>
                             <div class="role-total"><span>Total active access</span><strong id="roleTotal">—</strong></div>
                         </section>
@@ -428,19 +428,19 @@
                 </section>
 
                 <section class="page-view" data-page="permissions">
-                    <div class="page-heading"><div><div class="eyebrow">Governance / Access metadata</div><h1>Permission catalog</h1><p>Search, review, and manage role-to-data assignments in the demo workspace.</p></div><div class="heading-actions"><button class="btn" type="button" data-go="add">＋ Add permission</button></div></div>
+                    <div class="page-heading"><div><div class="eyebrow">Governance / Access metadata</div><h1>Permission catalog</h1><p>Search, review, and manage role-to-data assignments in your workspace.</p></div><div class="heading-actions"><button class="btn" type="button" data-go="add">＋ Add permission</button></div></div>
                     <section class="table-panel">
                         <div class="table-toolbar"><div><h2>All permissions <span class="demo-muted" id="permissionCount"></span></h2></div><div class="toolbar-right"><input class="filter-input" id="permissionSearch" type="search" placeholder="Filter by table, role, database…" aria-label="Filter permission catalog"><select class="subtle-select" id="statusFilter" aria-label="Filter by permission status"><option value="ALL">All statuses</option><option value="ACTIVE">Active</option><option value="REVOKED">Revoked</option></select></div></div>
                         <div class="table-scroll"><table><thead><tr><th>Data asset</th><th>Role</th><th>Privilege</th><th>Effective</th><th>Status</th><th>Action</th></tr></thead><tbody id="permissionRows"></tbody></table></div>
-                        <div class="table-footer"><span>Sample metadata · session-only changes</span><span>Changes clear when this session ends</span></div>
+                        <div class="table-footer"><span>Workspace metadata · session-only changes</span><span>Changes clear when this session ends</span></div>
                     </section>
                 </section>
 
                 <section class="page-view" data-page="add">
-                    <div class="page-heading"><div><div class="eyebrow">Governance / New assignment</div><h1>Grant data access</h1><p>Capture a role, asset, privilege, and reason for a simulated access request.</p></div></div>
+                    <div class="page-heading"><div><div class="eyebrow">Governance / New assignment</div><h1>Grant data access</h1><p>Capture a role, asset, privilege, and reason for an access request.</p></div></div>
                     <div class="form-layout">
                         <section class="panel">
-                            <div class="panel-heading"><div><h2>Permission details</h2><p>Required fields are marked in the form.</p></div><span class="demo-status">SIMULATION</span></div>
+                            <div class="panel-heading"><div><h2>Permission details</h2><p>Required fields are marked in the form.</p></div><span class="demo-status">REQUEST PREVIEW</span></div>
                             <form id="permissionForm">
                                 <div class="form-grid">
                                     <div class="form-field"><label class="form-label" for="databaseInput">Database</label><input class="form-input" id="databaseInput" name="database" value="SALES_PROD" required></div>
@@ -451,7 +451,7 @@
                                     <div class="form-field"><label class="form-label" for="endDateInput">Access end date <span class="demo-muted">(optional)</span></label><input class="form-input" id="endDateInput" name="endDate" type="date"></div>
                                     <div class="form-field full"><label class="form-label" for="reasonInput">Business justification</label><textarea class="form-textarea" id="reasonInput" name="reason" placeholder="Describe the business need for this access…"></textarea></div>
                                 </div>
-                                <div class="form-actions"><button class="btn" type="submit">＋ Add demo permission</button><button class="btn secondary" id="previewSql" type="button">Preview SQL</button></div>
+                                <div class="form-actions"><button class="btn" type="submit">＋ Add permission</button><button class="btn secondary" id="previewSql" type="button">Preview SQL</button></div>
                                 <pre class="sql-preview" id="sqlPreview" hidden></pre>
                             </form>
                         </section>
@@ -463,13 +463,13 @@
                                 <div class="check-row"><span class="check-mark">✓</span><span>Set an end date for temporary access.</span></div>
                                 <div class="check-row"><span class="check-mark">✓</span><span>Document the reason so reviewers have context.</span></div>
                             </div>
-                            <div class="callout" style="margin-top:20px"><strong>Sample environment:</strong> this access request updates the current session’s sample records and audit trail.</div>
+                            <div class="callout" style="margin-top:20px"><strong>Preview environment:</strong> this request updates temporary workspace records and audit history.</div>
                         </aside>
                     </div>
                 </section>
 
                 <section class="page-view" data-page="audit">
-                    <div class="page-heading"><div><div class="eyebrow">Governance / Activity history</div><h1>Audit trail</h1><p>Review simulated permission changes and dry-run outcomes.</p></div><div class="heading-actions"><button class="btn secondary" id="exportAudit" type="button">↓ Export CSV</button></div></div>
+                    <div class="page-heading"><div><div class="eyebrow">Governance / Activity history</div><h1>Audit trail</h1><p>Review permission changes and dry-run outcomes.</p></div><div class="heading-actions"><button class="btn secondary" id="exportAudit" type="button">↓ Export CSV</button></div></div>
                     <section class="table-panel">
                         <div class="table-toolbar"><div><h2>Event history <span class="demo-muted" id="auditCount"></span></h2></div><div class="toolbar-right"><input class="filter-input" id="auditSearch" type="search" placeholder="Search events…" aria-label="Search audit events"><select class="subtle-select" id="auditFilter" aria-label="Filter audit events"><option value="ALL">All operations</option><option value="GRANT">Grants</option><option value="REVOKE">Revokes</option><option value="DRY_RUN">Dry-runs</option></select></div></div>
                         <div class="table-scroll"><table><thead><tr><th>Operation</th><th>Target asset</th><th>Role</th><th>Result</th><th>Performed</th></tr></thead><tbody id="auditRows"></tbody></table></div>
@@ -478,18 +478,18 @@
                 </section>
 
                 <section class="page-view" data-page="simulation">
-                    <div class="page-heading"><div><div class="eyebrow">Governance / Change validation</div><h1>Dry-run simulator</h1><p>Preview the impact of metadata changes before a real implementation.</p></div></div>
+                    <div class="page-heading"><div><div class="eyebrow">Governance / Change validation</div><h1>Dry-run simulator</h1><p>Review the impact of metadata changes before applying them.</p></div></div>
                     <div class="form-layout">
                         <section class="panel">
-                            <div class="panel-heading"><div><h2>Sample change plan</h2><p>Run checks against current demo permission records.</p></div><span class="demo-status">NO EXECUTION</span></div>
-                            <div class="callout">The simulator checks sample records for duplicate assignments, missing T_ table prefixes, and the number of active rows. Review the report before continuing.</div>
+                            <div class="panel-heading"><div><h2>Access change plan</h2><p>Run checks against the current workspace records.</p></div><span class="demo-status">REVIEW ONLY</span></div>
+                            <div class="callout">The simulator checks current workspace records for duplicate assignments, missing T_ table prefixes, and the number of active rows. Review the report before continuing.</div>
                             <button class="btn" id="runDryRun" type="button" style="margin-top:18px">⟁ Run dry-run checks</button>
                             <div id="dryRunResult" style="margin-top:16px"></div>
                         </section>
                         <aside class="panel">
-                            <div class="panel-heading"><div><h2>What this demonstrates</h2><p>Safe review loop</p></div></div>
+                            <div class="panel-heading"><div><h2>Validation checks</h2><p>Review before applying changes</p></div></div>
                             <div class="check-list">
-                                <div class="check-row"><span class="check-mark">01</span><span>Read sample metadata from the current demo session.</span></div>
+                                <div class="check-row"><span class="check-mark">01</span><span>Review metadata in the current workspace.</span></div>
                                 <div class="check-row"><span class="check-mark">02</span><span>Flag duplicate or inconsistent assignments.</span></div>
                                 <div class="check-row"><span class="check-mark">03</span><span>Record a DRY_RUN event for review.</span></div>
                                 <div class="check-row"><span class="check-mark">04</span><span>Review the simulated result without changing a real data environment.</span></div>
@@ -497,7 +497,7 @@
                         </aside>
                     </div>
                 </section>
-                <p class="disclaimer">SnowGuard sample environment · updates are temporary and clear when you sign out or reload</p>
+                <p class="disclaimer">SnowGuard preview workspace · updates are temporary and clear when you sign out or reload</p>
             </main>
         </div>
     </div>
@@ -609,7 +609,7 @@
                 if (!record || record.status !== 'ACTIVE') return;
                 record.status = 'REVOKED';
                 addAudit('REVOKE', record);
-                render(); toast(`Demo revoke recorded for ${record.table}; the session workspace is updated.`);
+                render(); toast(`Access revoked for ${record.table}; the workspace has been updated.`);
             });
 
             const formValues = () => {
@@ -630,11 +630,11 @@
                 document.getElementById('databaseInput').value = 'SALES_PROD';
                 document.getElementById('schemaInput').value = 'ANALYTICS';
                 document.getElementById('sqlPreview').hidden = true;
-                toast(`Demo permission added for ${record.table} → ${record.role}.`);
+                toast(`Permission added for ${record.table} → ${record.role}.`);
             });
             document.getElementById('previewSql').addEventListener('click', () => {
                 const record = formValues();
-                document.getElementById('sqlPreview').textContent = `-- Demo SQL preview for review\nGRANT ${record.privilege} ON TABLE ${record.database || 'DATABASE'}.${record.schema || 'SCHEMA'}.${record.table || 'T_TABLE'} TO ROLE ${record.role || 'ROLE_NAME'};`;
+                document.getElementById('sqlPreview').textContent = `-- SQL preview for review\nGRANT ${record.privilege} ON TABLE ${record.database || 'DATABASE'}.${record.schema || 'SCHEMA'}.${record.table || 'T_TABLE'} TO ROLE ${record.role || 'ROLE_NAME'};`;
                 document.getElementById('sqlPreview').hidden = false;
             });
             document.getElementById('runDryRun').addEventListener('click', () => {
@@ -642,16 +642,16 @@
                 const keys = active.map((item) => `${item.database}.${item.schema}.${item.table}.${item.role}.${item.privilege}`);
                 const duplicates = keys.length - new Set(keys).size;
                 const prefixIssues = active.filter((item) => !item.table.startsWith('T_')).length;
-                document.getElementById('dryRunResult').innerHTML = `<div class="callout"><strong>Sample review complete</strong><div class="check-list"><div class="check-row"><span class="check-mark">✓</span><span>${active.length} active permission records scanned.</span></div><div class="check-row"><span class="check-mark">${duplicates ? '!' : '✓'}</span><span>${duplicates} duplicate active assignment${duplicates === 1 ? '' : 's'} found.</span></div><div class="check-row"><span class="check-mark">${prefixIssues ? '!' : '✓'}</span><span>${prefixIssues} table name${prefixIssues === 1 ? '' : 's'} missing the T_ prefix.</span></div><div class="check-row"><span class="check-mark">✓</span><span>Findings apply to this sample workspace.</span></div></div></div>`;
-                addAudit('DRY_RUN', { database: 'SALES_PROD', schema: 'ANALYTICS', table: 'T_SAMPLE_PLAN', role: 'DEMO_REVIEWER' }, 'NO CHANGES APPLIED');
-                render(); toast('Dry-run report added to the session audit trail.');
+                document.getElementById('dryRunResult').innerHTML = `<div class="callout"><strong>Review complete</strong><div class="check-list"><div class="check-row"><span class="check-mark">✓</span><span>${active.length} active permission records scanned.</span></div><div class="check-row"><span class="check-mark">${duplicates ? '!' : '✓'}</span><span>${duplicates} duplicate active assignment${duplicates === 1 ? '' : 's'} found.</span></div><div class="check-row"><span class="check-mark">${prefixIssues ? '!' : '✓'}</span><span>${prefixIssues} table name${prefixIssues === 1 ? '' : 's'} missing the T_ prefix.</span></div><div class="check-row"><span class="check-mark">✓</span><span>Findings apply to this workspace.</span></div></div></div>`;
+                addAudit('DRY_RUN', { database: 'SALES_PROD', schema: 'ANALYTICS', table: 'T_SAMPLE_PLAN', role: 'ACCESS_REVIEWER' }, 'NO CHANGES APPLIED');
+                render(); toast('Dry-run report added to the audit trail.');
             });
             document.getElementById('exportAudit').addEventListener('click', () => {
                 const columns = ['time', 'operation', 'database', 'schema', 'table', 'role', 'result'];
                 const csv = [columns.join(','), ...sortedAudit().map((row) => columns.map((column) => `"${String(row[column] ?? '').replace(/"/g, '""')}"`).join(','))].join('\n');
                 const link = document.createElement('a');
                 link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-                link.download = 'snowguard-demo-audit.csv';
+                link.download = 'snowguard-audit-export.csv';
                 link.click();
                 URL.revokeObjectURL(link.href);
                 toast('Audit trail exported as CSV.');
@@ -661,7 +661,7 @@
                 render();
                 document.getElementById('dryRunResult').replaceChildren();
                 document.getElementById('sqlPreview').hidden = true;
-                toast('Sample workspace restored to its starting data.');
+                toast('Workspace restored to its starting state.');
             });
 
             document.getElementById('loginForm').addEventListener('submit', (event) => {
