@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07100c">
+    <title>SnowGuard Demo Workspace</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #080d11;
+            --sidebar: #0c1317;
+            --surface: #111a1e;
+            --surface-raised: #152126;
+            --surface-hover: #1b2a2b;
+            --line: #263638;
+            --text: #edf5f1;
+            --muted: #8fa29a;
+            --green: #39d98a;
+            --green-bright: #62f2a4;
+            --green-dark: #143b2a;
+            --amber: #f3bd62;
+            --red: #ff7777;
+            --shadow: 0 24px 70px rgba(0, 0, 0, .28);
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            min-width: 320px;
+            margin: 0;
+            color: var(--text);
+            background: var(--bg);
+            font: 14px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+        button, input, select, textarea { font: inherit; }
+        button { cursor: pointer; }
+        a { color: inherit; text-decoration: none; }
+
+        .app-shell { display: grid; grid-template-columns: 252px minmax(0, 1fr); min-height: 100vh; }
+        .app-shell[hidden] { display: none; }
+        .sidebar {
+            position: sticky;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            padding: 25px 16px 18px;
+            background: var(--sidebar);
+            border-right: 1px solid #1e2b2e;
+        }
+        .brand { display: flex; align-items: center; gap: 11px; padding: 0 10px 28px; }
+        .brand-mark {
+            display: grid;
+            width: 38px;
+            height: 38px;
+            place-items: center;
+            color: #04150d;
+            background: linear-gradient(145deg, var(--green-bright), #16a664);
+            border-radius: 12px;
+            box-shadow: 0 8px 26px rgba(57, 217, 138, .2);
+            font-size: 19px;
+        }
+        .brand-name { font-size: 16px; font-weight: 760; letter-spacing: -.03em; }
+        .brand-caption { color: var(--muted); font-size: 11px; }
+        .nav-label { padding: 8px 12px 9px; color: #647a70; font-size: 10px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+        .side-nav { display: grid; gap: 5px; }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 11px 12px;
+            color: #9aaca4;
+            text-align: left;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            background: transparent;
+            transition: .18s ease;
+        }
+        .nav-item:hover { color: var(--text); background: #121e20; }
+        .nav-item.active { color: #d9ffea; border-color: rgba(57, 217, 138, .13); background: linear-gradient(90deg, rgba(57,217,138,.13), rgba(57,217,138,.035)); }
+        .nav-icon { display: inline-grid; width: 20px; place-items: center; font-size: 16px; }
+        .sidebar-spacer { flex: 1; }
+        .workspace-card { padding: 13px; border: 1px solid var(--line); border-radius: 12px; background: #10191c; }
+        .workspace-head { display: flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 700; }
+        .live-dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; box-shadow: 0 0 12px rgba(57,217,138,.6); }
+        .workspace-card p { margin: 7px 0 0; color: var(--muted); font-size: 11px; }
+        .sidebar-footer { display: flex; justify-content: space-between; padding: 16px 8px 0; color: #70827a; font-size: 11px; }
+
+        .main-area { min-width: 0; }
+        .topbar {
+            position: sticky;
+            z-index: 10;
+            top: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 72px;
+            padding: 0 36px;
+            border-bottom: 1px solid #1e2b2e;
+            background: rgba(8, 13, 17, .85);
+            backdrop-filter: blur(18px);
+        }
+        .breadcrumbs { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 12px; }
+        .breadcrumbs strong { color: var(--text); font-weight: 650; }
+        .top-actions { display: flex; align-items: center; gap: 12px; }
+        .search-wrap { position: relative; }
+        .global-search { width: 220px; padding: 9px 12px 9px 35px; color: var(--text); border: 1px solid var(--line); border-radius: 9px; outline: 0; background: #10181b; }
+        .global-search:focus { border-color: rgba(57, 217, 138, .7); }
+        .search-icon { position: absolute; top: 7px; left: 12px; color: #82948c; }
+        .env-pill { display: flex; align-items: center; gap: 7px; padding: 7px 10px; color: #c1e9d1; border: 1px solid rgba(57,217,138,.22); border-radius: 8px; background: rgba(57,217,138,.08); font-size: 11px; font-weight: 700; }
+        .avatar { display: grid; width: 32px; height: 32px; place-items: center; color: #b7f5d0; border: 1px solid #315342; border-radius: 50%; background: #193327; font-size: 11px; font-weight: 800; }
+
+        .page-content { width: min(1500px, 100%); margin: 0 auto; padding: 34px 36px 60px; }
+        .page-view { display: none; animation: enter .28s ease both; }
+        .page-view.active { display: block; }
+        @keyframes enter { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        .eyebrow { margin-bottom: 7px; color: var(--green); font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+        .page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 25px; }
+        .page-heading h1 { margin: 0; font-size: clamp(25px, 3vw, 34px); font-weight: 720; letter-spacing: -.045em; line-height: 1.15; }
+        .page-heading p { max-width: 600px; margin: 8px 0 0; color: var(--muted); }
+        .heading-actions { display: flex; align-items: center; gap: 9px; }
+
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; padding: 9px 13px; color: #06140c; border: 1px solid var(--green); border-radius: 9px; background: var(--green); font-weight: 750; transition: .18s ease; }
+        .btn:hover { border-color: var(--green-bright); background: var(--green-bright); transform: translateY(-1px); }
+        .btn.secondary { color: #d4e4dc; border-color: var(--line); background: #141e21; }
+        .btn.secondary:hover { border-color: #42604f; background: #192528; }
+        .btn.ghost { color: #a9bbb2; border-color: transparent; background: transparent; }
+        .btn.danger { color: #ffc1c1; border-color: #563a3c; background: #281c20; }
+        .btn.danger:hover { border-color: #a45252; background: #362126; }
+        .btn.small { min-height: 29px; padding: 5px 9px; font-size: 11px; }
+        .icon-btn { display: grid; width: 36px; height: 36px; place-items: center; color: #a6b8af; border: 1px solid var(--line); border-radius: 9px; background: #11191c; }
+        .icon-btn:hover { color: var(--green); border-color: #3a5b49; }
+
+        .metric-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+        .metric-card, .panel, .table-panel { border: 1px solid var(--line); border-radius: 13px; background: linear-gradient(145deg, #121b1e, #0f171a); }
+        .metric-card { position: relative; overflow: hidden; min-height: 132px; padding: 18px; }
+        .metric-card::after { position: absolute; top: -30px; right: -25px; width: 100px; height: 100px; border-radius: 50%; background: rgba(57,217,138,.04); content: ""; }
+        .metric-top { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 12px; }
+        .metric-icon { display: grid; width: 31px; height: 31px; place-items: center; color: var(--green); border: 1px solid rgba(57,217,138,.18); border-radius: 9px; background: rgba(57,217,138,.08); font-size: 15px; }
+        .metric-value { margin-top: 12px; font-size: 29px; font-weight: 730; letter-spacing: -.04em; }
+        .metric-foot { margin-top: 3px; color: #81958b; font-size: 11px; }
+        .metric-foot .positive { color: var(--green); }
+
+        .dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, .85fr); gap: 15px; margin-bottom: 15px; }
+        .panel { padding: 19px; }
+        .panel-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 17px; }
+        .panel-heading h2 { margin: 0; font-size: 14px; font-weight: 680; }
+        .panel-heading p { margin: 4px 0 0; color: var(--muted); font-size: 11px; }
+        .subtle-select { padding: 6px 9px; color: #b7c8bf; border: 1px solid var(--line); border-radius: 7px; background: #10181b; font-size: 11px; }
+
+        .chart-area { display: flex; align-items: flex-end; justify-content: space-around; height: 182px; padding: 12px 4px 0; border-bottom: 1px solid #253235; background: repeating-linear-gradient(to bottom, transparent 0, transparent 44px, rgba(145,165,155,.07) 45px); }
+        .chart-col { display: flex; flex: 1; align-items: center; flex-direction: column; justify-content: flex-end; height: 100%; gap: 8px; }
+        .bar-stack { display: flex; align-items: flex-end; height: 145px; gap: 4px; }
+        .chart-bar { width: clamp(8px, 1vw, 13px); min-height: 3px; border-radius: 4px 4px 1px 1px; background: linear-gradient(180deg, #63efaa, #198b56); box-shadow: 0 0 14px rgba(57,217,138,.12); }
+        .chart-bar.secondary { background: linear-gradient(180deg, #3e7060, #264337); }
+        .chart-label { color: #788b82; font-size: 10px; }
+        .chart-legend { display: flex; gap: 15px; margin-top: 13px; color: #9cafa5; font-size: 10px; }
+        .legend-item { display: flex; align-items: center; gap: 6px; }
+        .legend-dot { width: 7px; height: 7px; border-radius: 2px; background: var(--green); }
+        .legend-dot.secondary { background: #3e7060; }
+
+        .role-list { display: grid; gap: 15px; }
+        .role-row { display: grid; grid-template-columns: minmax(90px, 1fr) 1.2fr 28px; align-items: center; gap: 10px; }
+        .role-name { overflow: hidden; color: #c3d0c9; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+        .role-track { height: 7px; overflow: hidden; border-radius: 99px; background: #263433; }
+        .role-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #18894f, #56e69b); }
+        .role-number { color: #c5d5cd; text-align: right; font-size: 11px; font-weight: 700; }
+        .role-total { display: flex; align-items: center; justify-content: space-between; margin-top: 20px; padding-top: 13px; color: var(--muted); border-top: 1px solid var(--line); font-size: 11px; }
+        .role-total strong { color: var(--text); font-size: 14px; }
+
+        .table-panel { overflow: hidden; }
+        .table-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; border-bottom: 1px solid var(--line); }
+        .table-toolbar h2 { margin: 0; font-size: 14px; }
+        .table-toolbar .toolbar-right { display: flex; flex-wrap: wrap; gap: 8px; }
+        .table-scroll { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+        th { padding: 11px 16px; color: #81958b; background: rgba(255,255,255,.012); font-size: 10px; font-weight: 750; letter-spacing: .06em; text-align: left; text-transform: uppercase; }
+        td { padding: 12px 16px; color: #c4d0ca; border-top: 1px solid rgba(38,54,56,.7); font-size: 11px; }
+        tbody tr { transition: background .15s ease; }
+        tbody tr:hover { background: rgba(255,255,255,.025); }
+        .asset-cell { display: flex; align-items: center; gap: 9px; }
+        .asset-icon { display: grid; width: 27px; height: 27px; place-items: center; color: #a8edc4; border: 1px solid #294c3a; border-radius: 7px; background: #14281e; font-size: 11px; }
+        .asset-name { color: #e0ebe5; font-weight: 650; }
+        .asset-path { margin-top: 2px; color: #75887f; font-size: 10px; }
+        .role-chip, .privilege-chip, .status-chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border: 1px solid #2a393a; border-radius: 99px; background: #182224; font-size: 10px; }
+        .role-chip { color: #bfd0c7; }
+        .privilege-chip { color: #bedac9; border-color: rgba(57,217,138,.13); background: rgba(57,217,138,.06); }
+        .status-chip { color: #a8edc4; border-color: rgba(57,217,138,.18); background: rgba(57,217,138,.07); }
+        .status-chip.revoked { color: #ffadad; border-color: rgba(255,119,119,.18); background: rgba(255,119,119,.07); }
+        .status-chip.expiring { color: #f4d18c; border-color: rgba(243,189,98,.2); background: rgba(243,189,98,.07); }
+        .table-empty { padding: 35px; color: var(--muted); text-align: center; }
+        .table-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 17px; color: #83958c; border-top: 1px solid var(--line); font-size: 10px; }
+
+        .filter-input, .form-input, .form-select, .form-textarea { width: 100%; min-height: 39px; padding: 9px 11px; color: var(--text); border: 1px solid #2a3a3b; border-radius: 8px; outline: 0; background: #0b1316; }
+        .filter-input:focus, .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: #42bd7a; box-shadow: 0 0 0 3px rgba(57,217,138,.08); }
+        .filter-input { width: min(270px, 42vw); min-height: 34px; padding: 7px 10px; font-size: 11px; }
+        .form-label { display: block; margin-bottom: 6px; color: #aab9b1; font-size: 11px; font-weight: 650; }
+        .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
+        .form-field.full { grid-column: 1 / -1; }
+        .form-textarea { min-height: 80px; resize: vertical; }
+        .form-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
+        .callout { padding: 13px 15px; color: #b9daca; border: 1px solid rgba(57,217,138,.2); border-radius: 10px; background: rgba(57,217,138,.055); font-size: 11px; }
+        .callout strong { color: #ddffeb; }
+        .form-layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(250px, .7fr); gap: 15px; }
+        .sql-preview { overflow-x: auto; margin: 12px 0 0; padding: 13px; color: #b7f1cf; border: 1px solid #243b31; border-radius: 8px; background: #0a120e; font: 11px/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; }
+        .check-list { display: grid; gap: 13px; margin-top: 18px; }
+        .check-row { display: flex; align-items: flex-start; gap: 10px; color: #b7c7bf; font-size: 11px; }
+        .check-mark { color: var(--green); font-weight: 900; }
+
+        .audit-action { display: inline-flex; align-items: center; gap: 6px; }
+        .action-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+        .action-dot.revoke { background: var(--red); }
+        .action-dot.dryrun { background: var(--amber); }
+        .toast { position: fixed; z-index: 50; right: 24px; bottom: 24px; display: flex; align-items: center; gap: 10px; max-width: min(420px, calc(100vw - 32px)); padding: 13px 16px; color: #dff8e9; border: 1px solid #315540; border-radius: 11px; background: #12231a; box-shadow: var(--shadow); opacity: 0; pointer-events: none; transform: translateY(12px); transition: .22s ease; }
+        .toast.show { opacity: 1; transform: translateY(0); }
+        .toast-icon { color: var(--green); font-size: 16px; }
+        .disclaimer { margin-top: 24px; color: #65766e; text-align: center; font-size: 10px; }
+        .back-link { color: #a8b8b0; font-size: 11px; }
+        .back-link:hover { color: var(--green); }
+
+        .login-screen {
+            display: grid;
+            min-height: 100vh;
+            place-items: center;
+            padding: 28px;
+            background: radial-gradient(ellipse at 50% 35%, rgba(32, 111, 71, .18), transparent 42%), var(--bg);
+        }
+        .login-screen[hidden] { display: none; }
+        .login-layout { display: grid; width: min(1100px, 100%); grid-template-columns: 1.1fr .9fr; overflow: hidden; border: 1px solid #273735; border-radius: 20px; background: #0e1719; box-shadow: var(--shadow); }
+        .login-story { position: relative; display: flex; min-height: 620px; flex-direction: column; justify-content: space-between; overflow: hidden; padding: 34px; background: radial-gradient(circle at 15% 85%, rgba(57,217,138,.18), transparent 34%), linear-gradient(145deg, #10241b, #10191a 65%); }
+        .login-story::after { position: absolute; right: -100px; bottom: -110px; width: 360px; height: 360px; border: 1px solid rgba(98,242,164,.12); border-radius: 50%; box-shadow: 0 0 0 35px rgba(98,242,164,.025), 0 0 0 75px rgba(98,242,164,.02); content: ""; }
+        .login-story-brand { display: flex; align-items: center; gap: 11px; font-size: 17px; font-weight: 780; }
+        .login-story-copy { position: relative; z-index: 1; }
+        .login-story-copy .eyebrow { color: #69e9a1; }
+        .login-story-copy h1 { max-width: 390px; margin: 0; font-size: clamp(32px, 4vw, 46px); letter-spacing: -.055em; line-height: 1.08; }
+        .login-story-copy p { max-width: 380px; margin: 16px 0 0; color: #a5b8ad; font-size: 14px; }
+        .login-preview { position: relative; z-index: 1; padding: 15px; border: 1px solid rgba(123, 170, 143, .25); border-radius: 13px; background: rgba(8, 15, 13, .78); box-shadow: 0 18px 40px rgba(0,0,0,.2); transform: perspective(900px) rotateY(2deg); }
+        .login-preview-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; color: #dcebe2; font-size: 11px; font-weight: 700; }
+        .preview-tag { padding: 3px 7px; color: #a9edc3; border: 1px solid rgba(57,217,138,.2); border-radius: 99px; background: rgba(57,217,138,.08); font-size: 8px; letter-spacing: .08em; }
+        .preview-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+        .preview-metric { padding: 8px 9px; border: 1px solid rgba(92,120,104,.2); border-radius: 8px; background: rgba(255,255,255,.025); }
+        .preview-metric span { display: block; color: #83998d; font-size: 8px; }
+        .preview-metric strong { display: block; margin-top: 2px; color: #eff8f2; font-size: 17px; }
+        .preview-table { display: grid; gap: 0; }
+        .preview-row { display: grid; grid-template-columns: 1.3fr 1fr auto; align-items: center; gap: 8px; padding: 8px 2px; color: #b7c8bd; border-top: 1px solid rgba(92,120,104,.17); font-size: 8px; }
+        .preview-row strong { overflow: hidden; color: #dcebe2; font-size: 8px; text-overflow: ellipsis; }
+        .preview-state { color: #8ce2ad; }
+        .login-story-foot { position: relative; z-index: 1; color: #80968a; font-size: 11px; }
+        .login-form-side { display: flex; align-items: center; padding: 42px; }
+        .login-form { width: 100%; }
+        .login-form h2 { margin: 0; font-size: 23px; letter-spacing: -.03em; }
+        .login-form > p { margin: 7px 0 24px; color: var(--muted); font-size: 12px; }
+        .login-form .form-field + .form-field { margin-top: 15px; }
+        .login-form .btn { width: 100%; margin-top: 21px; }
+        .credential-hint { margin-top: 16px; padding: 11px 12px; color: #a8cbb7; border: 1px solid rgba(57,217,138,.17); border-radius: 9px; background: rgba(57,217,138,.055); font-size: 10px; }
+        .login-error { min-height: 18px; margin-top: 9px; color: #ff9a9a; font-size: 11px; }
+        .session-notice { margin-bottom: 15px; padding: 10px 13px; color: #b7d9c5; border: 1px solid rgba(57,217,138,.17); border-radius: 9px; background: rgba(57,217,138,.045); font-size: 11px; }
+        .signout-btn { color: #a9bbb2; border-color: var(--line); background: transparent; }
+        .signout-btn:hover { color: var(--green); border-color: #42604f; }
+
+        @media (max-width: 1100px) {
+            .app-shell { grid-template-columns: 220px minmax(0, 1fr); }
+            .page-content { padding-right: 24px; padding-left: 24px; }
+            .topbar { padding-right: 24px; padding-left: 24px; }
+            .dashboard-grid { grid-template-columns: minmax(0, 1fr) minmax(250px, .8fr); }
+        }
+        @media (max-width: 850px) {
+            .app-shell { grid-template-columns: 1fr; }
+            .sidebar { position: sticky; z-index: 20; height: auto; padding: 10px 14px; border-right: 0; border-bottom: 1px solid #1e2b2e; }
+            .brand { padding: 0 6px 10px; }
+            .nav-label, .sidebar-spacer, .workspace-card, .sidebar-footer { display: none; }
+            .side-nav { display: flex; gap: 5px; overflow-x: auto; }
+            .nav-item { width: auto; flex: 0 0 auto; padding: 8px 10px; font-size: 11px; }
+            .nav-icon { width: auto; }
+            .topbar { position: relative; min-height: 58px; padding: 0 18px; }
+            .page-content { padding: 25px 18px 45px; }
+            .dashboard-grid { grid-template-columns: 1fr; }
+            .form-layout { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 600px) {
+            .login-screen { padding: 14px; }
+            .login-layout { grid-template-columns: 1fr; }
+            .login-story { min-height: auto; gap: 28px; padding: 24px; }
+            .login-story-copy h1 { font-size: 34px; }
+            .login-preview { display: none; }
+            .login-story-foot { display: none; }
+            .login-form-side { padding: 27px 24px; }
+            .topbar { align-items: flex-start; flex-direction: column; gap: 10px; padding: 12px 16px; }
+            .top-actions { width: 100%; justify-content: space-between; }
+            .global-search { width: min(46vw, 220px); }
+            .page-content { padding: 22px 13px 35px; }
+            .page-heading { align-items: flex-start; flex-direction: column; margin-bottom: 19px; }
+            .heading-actions { width: 100%; }
+            .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+            .metric-card { min-height: 115px; padding: 13px; }
+            .metric-value { font-size: 24px; }
+            .panel { padding: 14px; }
+            .table-toolbar { align-items: flex-start; flex-direction: column; padding: 14px; }
+            .table-toolbar .toolbar-right { width: 100%; }
+            .filter-input { width: 100%; }
+            .form-grid { grid-template-columns: 1fr; gap: 13px; }
+            .form-field.full { grid-column: auto; }
+            .table-footer { align-items: flex-start; flex-direction: column; }
+            .env-pill { font-size: 10px; }
+            .chart-area { height: 150px; }
+            .bar-stack { height: 115px; }
+            .breadcrumbs { font-size: 10px; }
+        }
+        @media (min-width: 601px) and (max-height: 700px) {
+            .login-screen { padding: 14px; }
+            .login-story { min-height: calc(100vh - 28px); padding: 24px; }
+            .login-story-copy h1 { font-size: 36px; }
+            .login-form-side { padding: 28px; }
+            .login-form > p { margin-bottom: 16px; }
+            .login-form .form-field + .form-field { margin-top: 10px; }
+            .login-form .btn { margin-top: 12px; }
+            .credential-hint { margin-top: 10px; padding: 8px 10px; }
+            .login-preview { padding: 11px; }
+            .preview-metrics { margin-bottom: 7px; }
+            .preview-row { padding: 6px 2px; }
+        }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+    </style>
+</head>
+<body>
+    <section class="login-screen" id="loginScreen">
+        <div class="login-layout">
+            <div class="login-story">
+                <a class="login-story-brand" href="index.html"><span class="brand-mark">❄</span><span>SnowGuard</span></a>
+                <div class="login-story-copy">
+                    <div class="eyebrow">Secure access workspace</div>
+                    <h1>Access, with clarity and control.</h1>
+                    <p>Explore a guided SnowGuard workspace using a product-sales sample environment.</p>
+                </div>
+                <div class="login-preview" aria-label="Preview of the SnowGuard demo dashboard">
+                    <div class="login-preview-head"><span>Workspace overview</span><span class="preview-tag">SAMPLE DATA</span></div>
+                    <div class="preview-metrics">
+                        <div class="preview-metric"><span>Active permissions</span><strong>08</strong></div>
+                        <div class="preview-metric"><span>Roles in scope</span><strong>05</strong></div>
+                        <div class="preview-metric"><span>Protected assets</span><strong>07</strong></div>
+                    </div>
+                    <div class="preview-table">
+                        <div class="preview-row"><strong>T_FACT_SALES</strong><span>ANALYST_ROLE</span><span class="preview-state">● Active</span></div>
+                        <div class="preview-row"><strong>T_SALES_SUMMARY</strong><span>MANAGER_ROLE</span><span class="preview-state">● Active</span></div>
+                    </div>
+                </div>
+                <div class="login-story-foot">ROLE-BASED ACCESS · AUDIT READY · BUILT FOR TEAMS</div>
+            </div>
+            <div class="login-form-side">
+                <form class="login-form" id="loginForm">
+                    <span class="demo-status">DEMO ACCESS</span>
+                    <h2 style="margin-top:14px">Welcome back</h2>
+                    <p>Sign in with the prefilled sample account to explore the workspace.</p>
+                    <div class="form-field"><label class="form-label" for="loginUsername">Username</label><input class="form-input" id="loginUsername" name="username" value="demo.admin" autocomplete="username" required></div>
+                    <div class="form-field"><label class="form-label" for="loginPassword">Password</label><input class="form-input" id="loginPassword" name="password" type="password" value="SnowGuardDemo!" autocomplete="current-password" required></div>
+                    <div class="login-error" id="loginError" role="alert"></div>
+                    <button class="btn" type="submit">Enter demo workspace <span aria-hidden="true">→</span></button>
+                    <div class="credential-hint">Sample credentials are prefilled. This demo sign-in is illustrative and does not create or validate a real account.</div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <div class="app-shell" id="appShell" hidden>
+        <aside class="sidebar">
+            <a class="brand" href="index.html" aria-label="SnowGuard home">
+                <span class="brand-mark">❄</span>
+                <span><span class="brand-name">SnowGuard</span><br><span class="brand-caption">ACCESS CONTROL</span></span>
+            </a>
+            <div class="nav-label">Workspace</div>
+            <nav class="side-nav" aria-label="App navigation">
+                <button class="nav-item active" type="button" data-view="overview"><span class="nav-icon">◫</span>Overview</button>
+                <button class="nav-item" type="button" data-view="permissions"><span class="nav-icon">▤</span>Permissions</button>
+                <button class="nav-item" type="button" data-view="add"><span class="nav-icon">＋</span>Grant access</button>
+                <button class="nav-item" type="button" data-view="audit"><span class="nav-icon">◷</span>Audit trail</button>
+                <button class="nav-item" type="button" data-view="simulation"><span class="nav-icon">⟁</span>Dry-run</button>
+            </nav>
+            <div class="sidebar-spacer"></div>
+            <div class="workspace-card">
+                <div class="workspace-head"><span class="live-dot"></span> Sample workspace</div>
+                <p>Product &amp; sales sample data<br>Session workspace · clears on exit</p>
+            </div>
+            <div class="sidebar-footer"><span>SnowGuard Demo</span><span>v1.0</span></div>
+        </aside>
+
+        <div class="main-area">
+            <header class="topbar">
+                <div class="breadcrumbs"><a class="back-link" href="index.html">SnowGuard</a><span>›</span><strong id="currentCrumb">Overview</strong></div>
+                <div class="top-actions">
+                    <label class="search-wrap"><span class="search-icon">⌕</span><input class="global-search" id="globalSearch" type="search" placeholder="Search assets or roles" aria-label="Search assets or roles"></label>
+                    <span class="env-pill"><span class="live-dot"></span> DEMO ENVIRONMENT</span>
+                    <span class="avatar" title="Demo user">SG</span>
+                    <button class="btn signout-btn small" id="signOut" type="button">Sign out</button>
+                </div>
+            </header>
+
+            <main class="page-content">
+                <section class="page-view active" data-page="overview">
+                    <div class="page-heading">
+                        <div><div class="eyebrow">Security workspace / Overview</div><h1>Access at a glance</h1><p>Monitor role assignments, data access, and recent governance activity.</p></div>
+                        <div class="heading-actions"><button class="btn secondary" id="resetDemo" type="button">↻ Reset sample data</button><button class="btn" type="button" data-go="add">＋ New permission</button></div>
+                    </div>
+                    <div class="session-notice">You’re exploring a sample environment. Actions update this session’s metadata and audit trail; changes clear when you sign out or reload.</div>
+                    <div class="metric-grid">
+                        <article class="metric-card"><div class="metric-top"><span>Active permissions</span><span class="metric-icon">▤</span></div><div class="metric-value" id="statActive">—</div><div class="metric-foot"><span class="positive">●</span> currently effective</div></article>
+                        <article class="metric-card"><div class="metric-top"><span>Roles in scope</span><span class="metric-icon">♙</span></div><div class="metric-value" id="statRoles">—</div><div class="metric-foot">across the sample workspace</div></article>
+                        <article class="metric-card"><div class="metric-top"><span>Protected assets</span><span class="metric-icon">◈</span></div><div class="metric-value" id="statAssets">—</div><div class="metric-foot">unique tables in metadata</div></article>
+                        <article class="metric-card"><div class="metric-top"><span>Audit events</span><span class="metric-icon">◷</span></div><div class="metric-value" id="statEvents">—</div><div class="metric-foot">recorded in this browser</div></article>
+                    </div>
+                    <div class="dashboard-grid">
+                        <section class="panel">
+                            <div class="panel-heading"><div><h2>Access activity</h2><p>Illustrative weekly grant and revoke volume</p></div><select class="subtle-select" aria-label="Chart date range"><option>Last 7 days</option></select></div>
+                            <div class="chart-area" id="activityChart" aria-label="Weekly access activity chart"></div>
+                            <div class="chart-legend"><span class="legend-item"><span class="legend-dot"></span>Grants</span><span class="legend-item"><span class="legend-dot secondary"></span>Revokes</span></div>
+                        </section>
+                        <section class="panel">
+                            <div class="panel-heading"><div><h2>Permissions by role</h2><p>Current active assignments</p></div><span class="demo-status">LIVE DEMO</span></div>
+                            <div class="role-list" id="roleSummary"></div>
+                            <div class="role-total"><span>Total active access</span><strong id="roleTotal">—</strong></div>
+                        </section>
+                    </div>
+                    <section class="table-panel">
+                        <div class="table-toolbar"><div><h2>Recent activity</h2><span class="demo-muted" style="font-size:10px">Latest events in the local audit trail</span></div><div class="toolbar-right"><button class="btn secondary small" type="button" data-go="audit">View audit trail →</button></div></div>
+                        <div class="table-scroll"><table><thead><tr><th>Operation</th><th>Data asset</th><th>Role</th><th>Result</th><th>Time</th></tr></thead><tbody id="recentRows"></tbody></table></div>
+                    </section>
+                </section>
+
+                <section class="page-view" data-page="permissions">
+                    <div class="page-heading"><div><div class="eyebrow">Governance / Access metadata</div><h1>Permission catalog</h1><p>Search, review, and manage role-to-data assignments in the demo workspace.</p></div><div class="heading-actions"><button class="btn" type="button" data-go="add">＋ Add permission</button></div></div>
+                    <section class="table-panel">
+                        <div class="table-toolbar"><div><h2>All permissions <span class="demo-muted" id="permissionCount"></span></h2></div><div class="toolbar-right"><input class="filter-input" id="permissionSearch" type="search" placeholder="Filter by table, role, database…" aria-label="Filter permission catalog"><select class="subtle-select" id="statusFilter" aria-label="Filter by permission status"><option value="ALL">All statuses</option><option value="ACTIVE">Active</option><option value="REVOKED">Revoked</option></select></div></div>
+                        <div class="table-scroll"><table><thead><tr><th>Data asset</th><th>Role</th><th>Privilege</th><th>Effective</th><th>Status</th><th>Action</th></tr></thead><tbody id="permissionRows"></tbody></table></div>
+                        <div class="table-footer"><span>Sample metadata · session-only changes</span><span>Changes clear when this session ends</span></div>
+                    </section>
+                </section>
+
+                <section class="page-view" data-page="add">
+                    <div class="page-heading"><div><div class="eyebrow">Governance / New assignment</div><h1>Grant data access</h1><p>Capture a role, asset, privilege, and reason for a simulated access request.</p></div></div>
+                    <div class="form-layout">
+                        <section class="panel">
+                            <div class="panel-heading"><div><h2>Permission details</h2><p>Required fields are marked in the form.</p></div><span class="demo-status">SIMULATION</span></div>
+                            <form id="permissionForm">
+                                <div class="form-grid">
+                                    <div class="form-field"><label class="form-label" for="databaseInput">Database</label><input class="form-input" id="databaseInput" name="database" value="SALES_PROD" required></div>
+                                    <div class="form-field"><label class="form-label" for="schemaInput">Schema</label><input class="form-input" id="schemaInput" name="schema" value="ANALYTICS" required></div>
+                                    <div class="form-field"><label class="form-label" for="tableInput">Table name</label><input class="form-input" id="tableInput" name="table" placeholder="T_ORDER_ITEMS" required><small class="demo-muted">Table names are normalized to the T_ prefix.</small></div>
+                                    <div class="form-field"><label class="form-label" for="roleInput">Target role</label><input class="form-input" id="roleInput" name="role" placeholder="ANALYST_ROLE" required></div>
+                                    <div class="form-field"><label class="form-label" for="privilegeInput">Privilege</label><select class="form-select" id="privilegeInput" name="privilege"><option>SELECT</option><option>INSERT</option><option>UPDATE</option><option>DELETE</option><option>ALL</option></select></div>
+                                    <div class="form-field"><label class="form-label" for="endDateInput">Access end date <span class="demo-muted">(optional)</span></label><input class="form-input" id="endDateInput" name="endDate" type="date"></div>
+                                    <div class="form-field full"><label class="form-label" for="reasonInput">Business justification</label><textarea class="form-textarea" id="reasonInput" name="reason" placeholder="Describe the business need for this access…"></textarea></div>
+                                </div>
+                                <div class="form-actions"><button class="btn" type="submit">＋ Add demo permission</button><button class="btn secondary" id="previewSql" type="button">Preview SQL</button></div>
+                                <pre class="sql-preview" id="sqlPreview" hidden></pre>
+                            </form>
+                        </section>
+                        <aside class="panel">
+                            <div class="panel-heading"><div><h2>Before granting</h2><p>Quick least-privilege checklist</p></div></div>
+                            <div class="check-list">
+                                <div class="check-row"><span class="check-mark">✓</span><span>Confirm the role has a clear business owner.</span></div>
+                                <div class="check-row"><span class="check-mark">✓</span><span>Choose only the privileges required for the task.</span></div>
+                                <div class="check-row"><span class="check-mark">✓</span><span>Set an end date for temporary access.</span></div>
+                                <div class="check-row"><span class="check-mark">✓</span><span>Document the reason so reviewers have context.</span></div>
+                            </div>
+                            <div class="callout" style="margin-top:20px"><strong>Sample environment:</strong> this access request updates the current session’s sample records and audit trail.</div>
+                        </aside>
+                    </div>
+                </section>
+
+                <section class="page-view" data-page="audit">
+                    <div class="page-heading"><div><div class="eyebrow">Governance / Activity history</div><h1>Audit trail</h1><p>Review simulated permission changes and dry-run outcomes.</p></div><div class="heading-actions"><button class="btn secondary" id="exportAudit" type="button">↓ Export CSV</button></div></div>
+                    <section class="table-panel">
+                        <div class="table-toolbar"><div><h2>Event history <span class="demo-muted" id="auditCount"></span></h2></div><div class="toolbar-right"><input class="filter-input" id="auditSearch" type="search" placeholder="Search events…" aria-label="Search audit events"><select class="subtle-select" id="auditFilter" aria-label="Filter audit events"><option value="ALL">All operations</option><option value="GRANT">Grants</option><option value="REVOKE">Revokes</option><option value="DRY_RUN">Dry-runs</option></select></div></div>
+                        <div class="table-scroll"><table><thead><tr><th>Operation</th><th>Target asset</th><th>Role</th><th>Result</th><th>Performed</th></tr></thead><tbody id="auditRows"></tbody></table></div>
+                        <div class="table-footer"><span>Events generated during this session</span><span>Session history clears on exit</span></div>
+                    </section>
+                </section>
+
+                <section class="page-view" data-page="simulation">
+                    <div class="page-heading"><div><div class="eyebrow">Governance / Change validation</div><h1>Dry-run simulator</h1><p>Preview the impact of metadata changes before a real implementation.</p></div></div>
+                    <div class="form-layout">
+                        <section class="panel">
+                            <div class="panel-heading"><div><h2>Sample change plan</h2><p>Run checks against current demo permission records.</p></div><span class="demo-status">NO EXECUTION</span></div>
+                            <div class="callout">The simulator checks sample records for duplicate assignments, missing T_ table prefixes, and the number of active rows. Review the report before continuing.</div>
+                            <button class="btn" id="runDryRun" type="button" style="margin-top:18px">⟁ Run dry-run checks</button>
+                            <div id="dryRunResult" style="margin-top:16px"></div>
+                        </section>
+                        <aside class="panel">
+                            <div class="panel-heading"><div><h2>What this demonstrates</h2><p>Safe review loop</p></div></div>
+                            <div class="check-list">
+                                <div class="check-row"><span class="check-mark">01</span><span>Read sample metadata from the current demo session.</span></div>
+                                <div class="check-row"><span class="check-mark">02</span><span>Flag duplicate or inconsistent assignments.</span></div>
+                                <div class="check-row"><span class="check-mark">03</span><span>Record a DRY_RUN event for review.</span></div>
+                                <div class="check-row"><span class="check-mark">04</span><span>Review the simulated result without changing a real data environment.</span></div>
+                            </div>
+                        </aside>
+                    </div>
+                </section>
+                <p class="disclaimer">SnowGuard sample environment · updates are temporary and clear when you sign out or reload</p>
+            </main>
+        </div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-icon">✓</span><span id="toastMessage"></span></div>
+
+    <script>
+        (() => {
+            const seed = {
+                permissions: [
+                    { id: 1, database: 'SALES_PROD', schema: 'ANALYTICS', table: 'T_DIM_CUSTOMER', role: 'ANALYST_ROLE', privilege: 'SELECT', status: 'ACTIVE', reason: 'Customer analysis', endDate: '' },
+                    { id: 2, database: 'SALES_PROD', schema: 'ANALYTICS', table: 'T_FACT_SALES', role: 'ANALYST_ROLE', privilege: 'SELECT', status: 'ACTIVE', reason: 'Sales reporting', endDate: '' },
+                    { id: 3, database: 'SALES_PROD', schema: 'REPORTS', table: 'T_SALES_SUMMARY', role: 'MANAGER_ROLE', privilege: 'SELECT', status: 'ACTIVE', reason: 'Management reporting', endDate: '' },
+                    { id: 4, database: 'SALES_PROD', schema: 'ANALYTICS', table: 'T_DIM_PRODUCT', role: 'ENGINEER_ROLE', privilege: 'ALL', status: 'ACTIVE', reason: 'Product model maintenance', endDate: '' },
+                    { id: 5, database: 'SALES_DEV', schema: 'ANALYTICS', table: 'T_ORDER_ITEMS', role: 'ENGINEER_ROLE', privilege: 'ALL', status: 'ACTIVE', reason: 'Development testing', endDate: '' },
+                    { id: 6, database: 'SALES_PROD', schema: 'ANALYTICS', table: 'T_INVENTORY', role: 'OPS_ROLE', privilege: 'SELECT', status: 'ACTIVE', reason: 'Inventory operations', endDate: '' },
+                    { id: 7, database: 'SALES_PROD', schema: 'ANALYTICS', table: 'T_ORDER_ITEMS', role: 'OPS_ROLE', privilege: 'SELECT', status: 'ACTIVE', reason: 'Order fulfillment operations', endDate: '' },
+                    { id: 8, database: 'SALES_PROD', schema: 'REPORTS', table: 'T_MARGIN_REPORT', role: 'FINANCE_ROLE', privilege: 'SELECT', status: 'ACTIVE', reason: 'Margin analysis', endDate: '' }
+                ],
+                audit: [
+                    { operation: 'GRANT', database: 'SALES_PROD', schema: 'ANALYTICS', table: 'T_DIM_CUSTOMER', role: 'ANALYST_ROLE', result: 'SUCCESS', time: new Date(Date.now() - 86400000 * 2).toISOString() },
+                    { operation: 'GRANT', database: 'SALES_PROD', schema: 'REPORTS', table: 'T_SALES_SUMMARY', role: 'MANAGER_ROLE', result: 'SUCCESS', time: new Date(Date.now() - 86400000).toISOString() },
+                    { operation: 'DRY_RUN', database: 'SALES_DEV', schema: 'ANALYTICS', table: 'T_ORDER_ITEMS', role: 'ENGINEER_ROLE', result: 'NO CHANGES APPLIED', time: new Date(Date.now() - 3600000 * 3).toISOString() }
+                ]
+            };
+            const cloneSeed = () => JSON.parse(JSON.stringify(seed));
+            let state = cloneSeed();
+            try { localStorage.removeItem('snowguard-browser-demo-v1'); } catch (error) { /* Session data remains in memory. */ }
+
+            const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+            const safe = (value) => escapeHTML(value);
+            const sortedAudit = () => [...state.audit].sort((a, b) => new Date(b.time) - new Date(a.time));
+            const toast = (message) => {
+                document.getElementById('toastMessage').textContent = message;
+                const box = document.getElementById('toast');
+                box.classList.add('show');
+                clearTimeout(toast.timer);
+                toast.timer = setTimeout(() => box.classList.remove('show'), 3400);
+            };
+            const dateLabel = (value) => {
+                const date = new Date(value);
+                return Number.isNaN(date.getTime()) ? '—' : date.toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+            };
+            const assetLabel = (item) => `${item.database}.${item.schema}.${item.table}`;
+            const statusMarkup = (item) => `<span class="status-chip${item.status === 'REVOKED' ? ' revoked' : ''}"><span class="live-dot" style="width:5px;height:5px;box-shadow:none;background:${item.status === 'REVOKED' ? 'var(--red)' : 'var(--green)'}"></span>${safe(item.status)}</span>`;
+
+            const renderDashboard = () => {
+                const active = state.permissions.filter((item) => item.status === 'ACTIVE');
+                const roles = [...new Set(active.map((item) => item.role))];
+                const assets = [...new Set(state.permissions.map((item) => item.table))];
+                document.getElementById('statActive').textContent = active.length;
+                document.getElementById('statRoles').textContent = roles.length;
+                document.getElementById('statAssets').textContent = assets.length;
+                document.getElementById('statEvents').textContent = state.audit.length;
+                const roleCounts = roles.map((role) => ({ role, count: active.filter((item) => item.role === role).length })).sort((a, b) => b.count - a.count);
+                const maximum = Math.max(1, ...roleCounts.map((item) => item.count));
+                document.getElementById('roleSummary').innerHTML = roleCounts.map(({ role, count }) => `<div class="role-row"><span class="role-name" title="${safe(role)}">${safe(role)}</span><div class="role-track"><div class="role-fill" style="width:${Math.max(8, count / maximum * 100)}%"></div></div><span class="role-number">${count}</span></div>`).join('') || '<span class="demo-muted">No active roles</span>';
+                document.getElementById('roleTotal').textContent = active.length;
+                document.getElementById('recentRows').innerHTML = sortedAudit().slice(0, 5).map((item) => `<tr><td><span class="audit-action"><i class="action-dot ${item.operation.toLowerCase()}"></i>${safe(item.operation)}</span></td><td><div class="asset-cell"><span class="asset-icon">▤</span><span><span class="asset-name">${safe(item.table)}</span><br><span class="asset-path">${safe(item.database)} / ${safe(item.schema)}</span></span></div></td><td><span class="role-chip">${safe(item.role)}</span></td><td>${safe(item.result)}</td><td>${safe(dateLabel(item.time))}</td></tr>`).join('') || '<tr><td colspan="5" class="table-empty">No events recorded yet.</td></tr>';
+                const bars = [{ day: 'Mon', grant: 48, revoke: 15 }, { day: 'Tue', grant: 69, revoke: 25 }, { day: 'Wed', grant: 42, revoke: 13 }, { day: 'Thu', grant: 83, revoke: 30 }, { day: 'Fri', grant: 61, revoke: 18 }, { day: 'Sat', grant: 32, revoke: 10 }, { day: 'Sun', grant: 54, revoke: 20 }];
+                document.getElementById('activityChart').innerHTML = bars.map(({ day, grant, revoke }) => `<div class="chart-col"><div class="bar-stack"><span class="chart-bar" title="${grant} grants" style="height:${grant}%"></span><span class="chart-bar secondary" title="${revoke} revokes" style="height:${revoke}%"></span></div><span class="chart-label">${day}</span></div>`).join('');
+            };
+
+            const renderPermissions = () => {
+                const query = (document.getElementById('permissionSearch')?.value || document.getElementById('globalSearch').value || '').trim().toLowerCase();
+                const status = document.getElementById('statusFilter')?.value || 'ALL';
+                const rows = state.permissions.filter((item) => `${assetLabel(item)} ${item.role} ${item.privilege}`.toLowerCase().includes(query) && (status === 'ALL' || item.status === status));
+                const body = document.getElementById('permissionRows');
+                if (!body) return;
+                document.getElementById('permissionCount').textContent = `(${rows.length})`;
+                body.innerHTML = rows.map((item) => `<tr><td><div class="asset-cell"><span class="asset-icon">▤</span><span><span class="asset-name">${safe(item.table)}</span><br><span class="asset-path">${safe(item.database)} / ${safe(item.schema)}</span></span></div></td><td><span class="role-chip">${safe(item.role)}</span></td><td><span class="privilege-chip">${safe(item.privilege)}</span></td><td>${item.endDate ? `Until ${safe(item.endDate)}` : 'No expiry'}</td><td>${statusMarkup(item)}</td><td>${item.status === 'ACTIVE' ? `<button class="btn danger small" data-revoke="${Number(item.id)}" type="button">Revoke</button>` : '<span class="demo-muted">—</span>'}</td></tr>`).join('') || '<tr><td colspan="6" class="table-empty">No permissions match those filters.</td></tr>';
+            };
+
+            const renderAudit = () => {
+                const query = (document.getElementById('auditSearch')?.value || '').trim().toLowerCase();
+                const filter = document.getElementById('auditFilter')?.value || 'ALL';
+                const rows = sortedAudit().filter((item) => `${item.operation} ${assetLabel(item)} ${item.role} ${item.result}`.toLowerCase().includes(query) && (filter === 'ALL' || item.operation === filter));
+                document.getElementById('auditCount').textContent = `(${rows.length})`;
+                document.getElementById('auditRows').innerHTML = rows.map((item) => `<tr><td><span class="audit-action"><i class="action-dot ${item.operation.toLowerCase()}"></i>${safe(item.operation)}</span></td><td><div class="asset-cell"><span class="asset-icon">▤</span><span><span class="asset-name">${safe(item.table)}</span><br><span class="asset-path">${safe(item.database)} / ${safe(item.schema)}</span></span></div></td><td><span class="role-chip">${safe(item.role)}</span></td><td>${safe(item.result)}</td><td>${safe(dateLabel(item.time))}</td></tr>`).join('') || '<tr><td colspan="5" class="table-empty">No audit events match those filters.</td></tr>';
+            };
+
+            const render = () => { renderDashboard(); renderPermissions(); renderAudit(); };
+            const addAudit = (operation, record, result = 'SUCCESS') => state.audit.push({ operation, database: record.database, schema: record.schema, table: record.table, role: record.role, result, time: new Date().toISOString() });
+            const showView = (name) => {
+                document.querySelectorAll('[data-page]').forEach((view) => view.classList.toggle('active', view.dataset.page === name));
+                document.querySelectorAll('[data-view]').forEach((button) => button.classList.toggle('active', button.dataset.view === name));
+                const activeButton = document.querySelector(`[data-view="${name}"]`);
+                document.getElementById('currentCrumb').textContent = activeButton ? activeButton.textContent.trim().replace(/^\S+\s*/, '') : 'Overview';
+                if (name === 'permissions') renderPermissions();
+                if (name === 'audit') renderAudit();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            document.querySelectorAll('[data-view]').forEach((button) => button.addEventListener('click', () => showView(button.dataset.view)));
+            document.querySelectorAll('[data-go]').forEach((button) => button.addEventListener('click', () => showView(button.dataset.go)));
+            document.getElementById('globalSearch').addEventListener('input', (event) => {
+                if (!document.querySelector('[data-page="permissions"]').classList.contains('active')) showView('permissions');
+                document.getElementById('permissionSearch').value = event.target.value;
+                renderPermissions();
+            });
+            document.getElementById('permissionSearch').addEventListener('input', renderPermissions);
+            document.getElementById('statusFilter').addEventListener('change', renderPermissions);
+            document.getElementById('auditSearch').addEventListener('input', renderAudit);
+            document.getElementById('auditFilter').addEventListener('change', renderAudit);
+
+            document.getElementById('permissionRows').addEventListener('click', (event) => {
+                const button = event.target.closest('[data-revoke]');
+                if (!button) return;
+                const record = state.permissions.find((item) => item.id === Number(button.dataset.revoke));
+                if (!record || record.status !== 'ACTIVE') return;
+                record.status = 'REVOKED';
+                addAudit('REVOKE', record);
+                render(); toast(`Demo revoke recorded for ${record.table}; the session workspace is updated.`);
+            });
+
+            const formValues = () => {
+                const values = new FormData(document.getElementById('permissionForm'));
+                let table = String(values.get('table') || '').trim().toUpperCase().replace(/\s+/g, '_');
+                if (table && !table.startsWith('T_')) table = `T_${table}`;
+                return { database: String(values.get('database') || '').trim().toUpperCase(), schema: String(values.get('schema') || '').trim().toUpperCase(), table, role: String(values.get('role') || '').trim().toUpperCase(), privilege: String(values.get('privilege') || 'SELECT').toUpperCase(), endDate: String(values.get('endDate') || ''), reason: String(values.get('reason') || '').trim() };
+            };
+            document.getElementById('permissionForm').addEventListener('submit', (event) => {
+                event.preventDefault();
+                const record = formValues();
+                record.id = Math.max(0, ...state.permissions.map((item) => Number(item.id) || 0)) + 1;
+                record.status = 'ACTIVE';
+                state.permissions.push(record);
+                addAudit('GRANT', record);
+                render();
+                event.target.reset();
+                document.getElementById('databaseInput').value = 'SALES_PROD';
+                document.getElementById('schemaInput').value = 'ANALYTICS';
+                document.getElementById('sqlPreview').hidden = true;
+                toast(`Demo permission added for ${record.table} → ${record.role}.`);
+            });
+            document.getElementById('previewSql').addEventListener('click', () => {
+                const record = formValues();
+                document.getElementById('sqlPreview').textContent = `-- Demo SQL preview for review\nGRANT ${record.privilege} ON TABLE ${record.database || 'DATABASE'}.${record.schema || 'SCHEMA'}.${record.table || 'T_TABLE'} TO ROLE ${record.role || 'ROLE_NAME'};`;
+                document.getElementById('sqlPreview').hidden = false;
+            });
+            document.getElementById('runDryRun').addEventListener('click', () => {
+                const active = state.permissions.filter((item) => item.status === 'ACTIVE');
+                const keys = active.map((item) => `${item.database}.${item.schema}.${item.table}.${item.role}.${item.privilege}`);
+                const duplicates = keys.length - new Set(keys).size;
+                const prefixIssues = active.filter((item) => !item.table.startsWith('T_')).length;
+                document.getElementById('dryRunResult').innerHTML = `<div class="callout"><strong>Sample review complete</strong><div class="check-list"><div class="check-row"><span class="check-mark">✓</span><span>${active.length} active permission records scanned.</span></div><div class="check-row"><span class="check-mark">${duplicates ? '!' : '✓'}</span><span>${duplicates} duplicate active assignment${duplicates === 1 ? '' : 's'} found.</span></div><div class="check-row"><span class="check-mark">${prefixIssues ? '!' : '✓'}</span><span>${prefixIssues} table name${prefixIssues === 1 ? '' : 's'} missing the T_ prefix.</span></div><div class="check-row"><span class="check-mark">✓</span><span>Findings apply to this sample workspace.</span></div></div></div>`;
+                addAudit('DRY_RUN', { database: 'SALES_PROD', schema: 'ANALYTICS', table: 'T_SAMPLE_PLAN', role: 'DEMO_REVIEWER' }, 'NO CHANGES APPLIED');
+                render(); toast('Dry-run report added to the session audit trail.');
+            });
+            document.getElementById('exportAudit').addEventListener('click', () => {
+                const columns = ['time', 'operation', 'database', 'schema', 'table', 'role', 'result'];
+                const csv = [columns.join(','), ...sortedAudit().map((row) => columns.map((column) => `"${String(row[column] ?? '').replace(/"/g, '""')}"`).join(','))].join('\n');
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+                link.download = 'snowguard-demo-audit.csv';
+                link.click();
+                URL.revokeObjectURL(link.href);
+                toast('Audit trail exported as CSV.');
+            });
+            document.getElementById('resetDemo').addEventListener('click', () => {
+                state = cloneSeed();
+                render();
+                document.getElementById('dryRunResult').replaceChildren();
+                document.getElementById('sqlPreview').hidden = true;
+                toast('Sample workspace restored to its starting data.');
+            });
+
+            document.getElementById('loginForm').addEventListener('submit', (event) => {
+                event.preventDefault();
+                const username = document.getElementById('loginUsername').value.trim();
+                const password = document.getElementById('loginPassword').value;
+                const error = document.getElementById('loginError');
+                if (username !== 'demo.admin' || password !== 'SnowGuardDemo!') {
+                    error.textContent = 'Use the prefilled sample credentials to enter the demo.';
+                    return;
+                }
+                error.textContent = '';
+                state = cloneSeed();
+                render();
+                document.getElementById('loginScreen').hidden = true;
+                document.getElementById('appShell').hidden = false;
+            });
+
+            document.getElementById('signOut').addEventListener('click', () => {
+                state = cloneSeed();
+                render();
+                document.getElementById('dryRunResult').replaceChildren();
+                document.getElementById('sqlPreview').hidden = true;
+                document.getElementById('appShell').hidden = true;
+                document.getElementById('loginScreen').hidden = false;
+                document.getElementById('loginError').textContent = '';
+                toast('You have signed out. Session changes have been cleared.');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            render();
+        })();
+    </script>
+</body>
+</html>

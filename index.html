@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><strong>SnowGuard</strong> - Enterprise Access Control</title>
+    <title>SnowGuard - Enterprise Access Control</title>
     <style>
         * {
             margin: 0;
@@ -332,21 +332,217 @@
             border-top: 2px solid #22c55e;
         }
         
-        .footer-links {
+        /* In-page interactive demo */
+        .demo-section {
+            padding: 76px 0;
+            background: #080d18;
+            border-top: 1px solid rgba(34, 197, 94, 0.3);
+        }
+
+        .demo-heading {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .demo-heading h2 {
+            color: #22c55e;
+            font-size: 2.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .demo-heading p { color: #aab4c3; }
+
+        .demo-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.35rem 0.75rem;
+            margin-bottom: 0.75rem;
+            color: #bbf7d0;
+            background: rgba(34, 197, 94, 0.12);
+            border: 1px solid rgba(34, 197, 94, 0.35);
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .demo-app {
+            display: grid;
+            grid-template-columns: 220px minmax(0, 1fr);
+            min-height: 570px;
+            overflow: hidden;
+            border: 1px solid #283449;
+            border-radius: 18px;
+            background: #101827;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+        }
+
+        .demo-sidebar {
+            padding: 1.25rem 0.9rem;
+            background: #0c1320;
+            border-right: 1px solid #283449;
+        }
+
+        .demo-brand {
+            padding: 0.25rem 0.65rem 1.25rem;
+            color: #22c55e;
+            font-size: 1.05rem;
+            font-weight: 800;
+        }
+
+        .demo-nav { display: grid; gap: 0.4rem; }
+
+        .demo-nav button {
+            width: 100%;
+            padding: 0.7rem 0.75rem;
+            color: #aab4c3;
+            text-align: left;
+            border: 0;
+            border-radius: 9px;
+            background: transparent;
+            cursor: pointer;
+            font: inherit;
+        }
+
+        .demo-nav button:hover,
+        .demo-nav button.active {
+            color: #d7ffe5;
+            background: rgba(34, 197, 94, 0.13);
+        }
+
+        .demo-nav button.active { box-shadow: inset 3px 0 #22c55e; }
+
+        .demo-content { min-width: 0; padding: 1.5rem; }
+
+        .demo-topbar {
             display: flex;
-            justify-content: center;
-            gap: 2rem;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .demo-topbar h3 { color: #f3f6fb; font-size: 1.4rem; }
+        .demo-topbar p { color: #91a0b5; font-size: 0.9rem; }
+
+        .demo-panel { display: none; }
+        .demo-panel.active { display: block; }
+
+        .demo-metrics {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.9rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .demo-metric, .demo-card {
+            padding: 1rem;
+            border: 1px solid #283449;
+            border-radius: 12px;
+            background: #151f30;
+        }
+
+        .demo-metric span { display: block; color: #91a0b5; font-size: 0.82rem; }
+        .demo-metric strong { display: block; margin-top: 0.35rem; color: #f3f6fb; font-size: 1.7rem; }
+
+        .demo-card h4 { margin-bottom: 0.9rem; color: #e8edf5; }
+        .demo-card + .demo-card { margin-top: 1rem; }
+
+        .demo-table-wrap { width: 100%; overflow-x: auto; }
+        .demo-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+        .demo-table th, .demo-table td {
+            padding: 0.72rem 0.65rem;
+            text-align: left;
+            white-space: nowrap;
+            border-bottom: 1px solid #283449;
+        }
+        .demo-table th { color: #91a0b5; font-weight: 600; }
+        .demo-table td { color: #d4dce8; }
+
+        .demo-status {
+            display: inline-block;
+            padding: 0.2rem 0.55rem;
+            border-radius: 999px;
+            color: #bbf7d0;
+            background: rgba(34, 197, 94, 0.13);
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .demo-status.revoked { color: #fecaca; background: rgba(239, 68, 68, 0.12); }
+
+        .demo-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
             margin-bottom: 1rem;
         }
-        
-        .footer-links a {
-            color: #22c55e;
-            text-decoration: none;
-            transition: color 0.3s ease;
+
+        .demo-input, .demo-select, .demo-textarea {
+            width: 100%;
+            padding: 0.7rem 0.8rem;
+            color: #e8edf5;
+            border: 1px solid #344258;
+            border-radius: 8px;
+            background: #0d1522;
+            font: inherit;
         }
-        
-        .footer-links a:hover {
-            color: #16a34a;
+
+        .demo-input:focus, .demo-select:focus, .demo-textarea:focus {
+            outline: 2px solid rgba(34, 197, 94, 0.45);
+            border-color: #22c55e;
+        }
+
+        .demo-search { flex: 1 1 240px; }
+
+        .demo-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            padding: 0.68rem 0.95rem;
+            color: #07120b;
+            border: 1px solid #22c55e;
+            border-radius: 8px;
+            background: #22c55e;
+            cursor: pointer;
+            font: inherit;
+            font-weight: 700;
+        }
+
+        .demo-button:hover { background: #4ade80; }
+        .demo-button.secondary { color: #dce5ef; border-color: #344258; background: #182335; }
+        .demo-button.secondary:hover { border-color: #22c55e; }
+        .demo-button.danger { color: #fecaca; border-color: #6b3038; background: #321b25; }
+        .demo-button.small { padding: 0.35rem 0.6rem; font-size: 0.78rem; }
+
+        .demo-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+        .demo-field label { display: block; margin-bottom: 0.35rem; color: #aab4c3; font-size: 0.85rem; }
+        .demo-field.full { grid-column: 1 / -1; }
+        .demo-form-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1rem; }
+
+        .demo-notice {
+            display: none;
+            margin-bottom: 1rem;
+            padding: 0.75rem 0.9rem;
+            border: 1px solid rgba(34, 197, 94, 0.35);
+            border-radius: 9px;
+            color: #c9f7d7;
+            background: rgba(34, 197, 94, 0.1);
+        }
+
+        .demo-notice.visible { display: block; }
+        .demo-muted { color: #91a0b5; }
+
+        .role-bars { display: grid; gap: 0.75rem; }
+        .role-bar-row { display: grid; grid-template-columns: minmax(100px, 150px) 1fr 30px; gap: 0.7rem; align-items: center; color: #cbd5e1; font-size: 0.85rem; }
+        .role-bar-track { height: 8px; overflow: hidden; border-radius: 99px; background: #263248; }
+        .role-bar-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #16a34a, #4ade80); }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
         }
         
         /* Responsive */
@@ -372,6 +568,197 @@
             .use-case-grid {
                 grid-template-columns: 1fr;
             }
+
+            .demo-app { grid-template-columns: 1fr; }
+            .demo-sidebar { padding: 0.7rem; border-right: 0; border-bottom: 1px solid #283449; }
+            .demo-brand { padding: 0 0.4rem 0.6rem; }
+            .demo-nav { display: flex; overflow-x: auto; }
+            .demo-nav button { width: auto; flex: 0 0 auto; }
+            .demo-content { padding: 1rem; }
+            .demo-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .demo-form-grid { grid-template-columns: 1fr; }
+            .demo-field.full { grid-column: auto; }
+            .demo-topbar { align-items: flex-start; flex-direction: column; }
+            .demo-heading h2 { font-size: 2rem; }
+        }
+
+        /* Product landing page refresh */
+        body {
+            color: #e7eee9;
+            background: #080f0c;
+        }
+
+        .container { max-width: 1240px; }
+
+        .header {
+            padding: 1rem 0;
+            background: rgba(8, 15, 12, 0.88);
+            border-bottom: 1px solid rgba(119, 158, 133, 0.16);
+            box-shadow: 0 10px 32px rgba(0, 0, 0, 0.18);
+        }
+
+        .logo { color: #f0f7f2; font-size: 1.35rem; letter-spacing: -0.04em; }
+        .logo strong { color: #55db91; }
+        .nav-links { display: flex; align-items: center; gap: 1.8rem; }
+        .nav-links a { color: #b0beb5; font-size: 0.9rem; font-weight: 600; text-decoration: none; transition: color .2s ease; }
+        .nav-links a:hover { color: #66e59c; }
+        .nav-links a.nav-demo-link { padding: .62rem 1rem; color: #07120b; border-radius: 8px; background: #50d88e; }
+        .nav-links a.nav-demo-link:hover { color: #07120b; background: #70e9a5; }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 154px 0 84px;
+            color: #edf5f0;
+            text-align: left;
+            background: radial-gradient(ellipse at 78% 39%, rgba(32, 111, 71, .22), transparent 34%), radial-gradient(ellipse at 17% 5%, rgba(45, 93, 66, .12), transparent 36%), #080f0c;
+        }
+
+        .hero::after {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: .14;
+            background-image: linear-gradient(rgba(139, 173, 151, .08) 1px, transparent 1px), linear-gradient(90deg, rgba(139, 173, 151, .08) 1px, transparent 1px);
+            background-size: 54px 54px;
+            mask-image: linear-gradient(to bottom, black, transparent 82%);
+            content: "";
+        }
+
+        .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, .92fr) minmax(460px, 1.08fr); align-items: center; gap: clamp(40px, 6vw, 82px); }
+        .hero-copy { max-width: 590px; }
+        .hero-eyebrow { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 23px; padding: 7px 11px; color: #b9d8c5; border: 1px solid rgba(91, 178, 126, .28); border-radius: 999px; background: rgba(31, 77, 50, .2); font-size: .73rem; font-weight: 700; letter-spacing: .04em; }
+        .hero-eyebrow span { width: 7px; height: 7px; border-radius: 50%; background: #59dc91; box-shadow: 0 0 12px rgba(89, 220, 145, .72); }
+        .hero h1 { margin: 0; color: #f0f6f2; font-size: clamp(3.2rem, 5.3vw, 5rem); font-weight: 760; letter-spacing: -.075em; line-height: .99; }
+        .hero h1 span { color: #5de096; }
+        .hero .subtitle { max-width: 540px; margin: 23px 0 0; color: #aab8af; font-size: 1.12rem; line-height: 1.75; }
+        .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; margin-top: 30px; }
+        .hero-primary, .hero-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 0 18px; border-radius: 9px; font-size: .91rem; font-weight: 750; text-decoration: none; transition: .2s ease; }
+        .hero-primary { color: #07120b; background: #54db91; box-shadow: 0 10px 30px rgba(50, 193, 117, .2); }
+        .hero-primary:hover { background: #77ecaa; transform: translateY(-2px); box-shadow: 0 14px 36px rgba(50, 193, 117, .28); }
+        .hero-secondary { color: #d3ded7; border: 1px solid #2b3c33; background: rgba(14, 24, 18, .64); }
+        .hero-secondary:hover { color: #72e6a3; border-color: #467658; }
+        .hero-proof { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 28px; color: #8d9f94; font-size: .76rem; }
+        .hero-proof span { display: inline-flex; align-items: center; gap: 7px; }
+        .hero-proof b { color: #66d994; font-size: .9rem; }
+
+        .product-preview { position: relative; padding: 10px; border: 1px solid rgba(131, 171, 146, .25); border-radius: 17px; background: linear-gradient(145deg, rgba(25, 39, 31, .92), rgba(11, 19, 14, .96)); box-shadow: 0 34px 90px rgba(0, 0, 0, .48), 0 0 0 1px rgba(255,255,255,.018) inset; transform: perspective(1200px) rotateY(-3deg) rotateX(1deg); }
+        .product-preview::before { position: absolute; z-index: -1; inset: 12% -8% -10% 12%; border-radius: 30px; background: rgba(33, 155, 87, .12); filter: blur(40px); content: ""; }
+        .preview-window { overflow: hidden; border: 1px solid #27372e; border-radius: 10px; background: #0c1410; }
+        .preview-chrome { display: flex; align-items: center; justify-content: space-between; height: 39px; padding: 0 14px; color: #829287; border-bottom: 1px solid #24332a; background: #101914; font-size: .65rem; }
+        .chrome-dots { display: flex; gap: 5px; }
+        .chrome-dots i { width: 6px; height: 6px; border-radius: 50%; background: #4a5b4f; }
+        .preview-live { display: inline-flex; align-items: center; gap: 6px; color: #9bddb3; }
+        .preview-live i { width: 6px; height: 6px; border-radius: 50%; background: #50d88e; }
+        .preview-layout { display: grid; grid-template-columns: 118px minmax(0, 1fr); min-height: 325px; }
+        .preview-side { padding: 16px 9px; border-right: 1px solid #223027; background: #0e1712; }
+        .preview-brand { margin: 0 7px 19px; color: #61dd95; font-size: .67rem; font-weight: 800; }
+        .preview-menu { display: grid; gap: 6px; }
+        .preview-menu span { padding: 7px 8px; color: #75867a; border-radius: 5px; font-size: .58rem; }
+        .preview-menu span:first-child { color: #c3efd2; background: rgba(65, 171, 105, .13); }
+        .preview-main { min-width: 0; padding: 19px; }
+        .preview-title { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 15px; }
+        .preview-title strong { display: block; color: #e3eee7; font-size: .81rem; }
+        .preview-title small { display: block; margin-top: 3px; color: #78897e; font-size: .56rem; }
+        .preview-label { padding: 5px 7px; color: #9dddb4; border: 1px solid #2c4936; border-radius: 5px; background: #14251a; font-size: .53rem; font-weight: 700; }
+        .preview-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .preview-stat { padding: 10px; border: 1px solid #25352a; border-radius: 7px; background: #111b14; }
+        .preview-stat span { display: block; color: #829184; font-size: .53rem; }
+        .preview-stat strong { display: block; margin-top: 5px; color: #e8f2eb; font-size: 1rem; }
+        .preview-section-title { display: flex; justify-content: space-between; margin: 17px 0 8px; color: #cddbd1; font-size: .62rem; font-weight: 700; }
+        .preview-record { display: grid; grid-template-columns: 1.2fr 1fr auto; align-items: center; gap: 8px; padding: 9px 5px; border-top: 1px solid #202e25; color: #85948a; font-size: .54rem; }
+        .preview-record strong { overflow: hidden; color: #d6e4da; font-size: .57rem; text-overflow: ellipsis; }
+        .preview-chip { padding: 3px 6px; color: #a9e3bc; border-radius: 99px; background: rgba(71, 179, 110, .12); font-size: .49rem; }
+        .preview-chart { display: flex; align-items: end; gap: 7px; height: 42px; margin-top: 12px; padding: 0 4px; border-bottom: 1px solid #29382e; }
+        .preview-chart i { flex: 1; border-radius: 3px 3px 0 0; background: linear-gradient(180deg, #6be4a0, #227b49); opacity: .85; }
+        .preview-caption { margin: 9px 1px 0; color: #617267; font-size: .51rem; }
+
+        .solution { position: relative; padding: 76px 0 70px; margin: 0; border: 0; border-radius: 0; background: #0c1510; }
+        .solution-content { max-width: 790px; margin-bottom: 46px; text-align: center; }
+        .solution h2, .use-cases h2, .benefits h2 { margin: 0; color: #edf5ef; font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 740; letter-spacing: -.055em; }
+        .solution-content h2 { margin-bottom: 15px; }
+        .solution-content p { margin: 0 auto 13px; color: #99aaa0; font-size: 1rem; line-height: 1.8; }
+        .solution-content .blink-button { margin: 12px 0 19px; animation: none; }
+        .blink-button { padding: .82rem 1.2rem; color: #07120b; border-radius: 9px; background: #52d98f; box-shadow: 0 9px 25px rgba(50, 193, 117, .15); }
+        .blink-button:hover { background: #75e9a5; }
+
+        .features { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 13px; margin: 36px 0 0; }
+        .feature { min-width: 0; padding: 22px 15px; border: 1px solid #26372d; border-radius: 12px; background: linear-gradient(145deg, #14221a, #101914); box-shadow: none; text-align: left; }
+        .feature:hover { transform: translateY(-4px); border-color: #3a7450; box-shadow: 0 14px 35px rgba(0, 0, 0, .2); }
+        .feature-icon { margin-bottom: 13px; font-size: 1.8rem; }
+        .feature h3 { margin-bottom: 6px; color: #e3eee6; font-size: 1rem; }
+        .feature p { color: #8fa095; font-size: .82rem; }
+
+        .use-cases { padding: 82px 0; background: #080f0c; }
+        .use-cases h2, .benefits h2 { margin-bottom: 13px; text-align: center; }
+        .use-cases .container > h2::after, .benefits .container > h2::after { display: block; width: 38px; height: 3px; margin: 15px auto 36px; border-radius: 3px; background: #53d78d; content: ""; }
+        .use-case-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+        .use-case { padding: 26px; border: 1px solid #25372c; border-radius: 14px; background: #101a14; box-shadow: none; text-align: left; }
+        .use-case:hover { transform: translateY(-4px); border-color: #3e7652; box-shadow: 0 18px 40px rgba(0,0,0,.2); }
+        .use-case-icon { display: grid; width: 44px; height: 44px; place-items: center; margin-bottom: 18px; border: 1px solid #2c4936; border-radius: 11px; background: #17271c; font-size: 1.45rem; }
+        .use-case-icon svg { width: 25px; height: 25px; color: #68e19a; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+        .use-case-icon.audit-icon { border-color: rgba(91, 210, 137, .38); background: linear-gradient(145deg, #1d3826, #13251a); box-shadow: inset 0 1px rgba(255,255,255,.04), 0 7px 18px rgba(36, 149, 83, .12); }
+        .use-case h3 { margin-bottom: 10px; color: #e5eee8; font-size: 1.1rem; }
+        .use-case p { min-height: 72px; color: #91a197; font-size: .88rem; line-height: 1.7; }
+        .learn-more { padding: 0; color: #61dc96; border-radius: 0; background: transparent; font-size: .82rem; }
+        .learn-more:hover { color: #a0f1bd; background: transparent; }
+
+        .benefits { padding: 78px 0; background: #0d1711; }
+        .benefit-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+        .benefit { gap: 14px; padding: 21px; border: 1px solid #26372d; border-left: 1px solid #26372d; border-radius: 12px; background: #111c15; }
+        .benefit-icon { flex: 0 0 auto; display: grid; width: 37px; height: 37px; place-items: center; margin: 0; border-radius: 9px; background: #1b2d21; font-size: 1.2rem; }
+        .benefit-content h3 { margin-bottom: 7px; color: #dfeae2; font-size: .94rem; }
+        .benefit-content p { color: #8fa095; font-size: .8rem; line-height: 1.65; }
+
+        .cta { position: relative; overflow: hidden; padding: 74px 0; border: 0; background: radial-gradient(ellipse at 50% 120%, rgba(51, 166, 94, .24), transparent 55%), #09110c; }
+        .cta h2 { color: #f0f6f1; font-size: clamp(2rem, 3.2vw, 2.8rem); letter-spacing: -.055em; }
+        .cta p { max-width: 620px; margin: 12px auto 24px; color: #9eada3; font-size: 1rem; }
+        .cta-button { padding: .9rem 1.25rem; color: #07120b; border-radius: 9px; background: #54dc92; font-size: .9rem; }
+        .cta-button:hover { background: #76e9a8; }
+
+        .footer { padding: 29px 0; border-top: 1px solid #24342a; background: #070d09; }
+        .footer p { color: #74847a; font-size: .78rem; }
+        .footer p a { color: #69d996 !important; }
+
+        .demo-section { display: none; }
+
+        @media (max-width: 1024px) {
+            .hero-grid { grid-template-columns: minmax(0, .9fr) minmax(390px, 1.1fr); gap: 32px; }
+            .features { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .benefit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 800px) {
+            .hero { padding: 132px 0 65px; }
+            .hero-grid { grid-template-columns: 1fr; }
+            .hero-copy { max-width: 690px; }
+            .product-preview { max-width: 640px; margin: 0 auto; transform: none; }
+            .use-case-grid { grid-template-columns: 1fr; }
+            .use-case p { min-height: 0; }
+        }
+        @media (max-width: 600px) {
+            .header { padding: .8rem 0; }
+            .nav { gap: 10px; }
+            .logo { font-size: 1.12rem; }
+            .nav-links { gap: .75rem; }
+            .nav-links a { font-size: .72rem; }
+            .nav-links a.nav-demo-link { padding: .5rem .65rem; }
+            .hero { padding: 112px 0 52px; }
+            .hero h1 { font-size: clamp(2.8rem, 13vw, 4rem); }
+            .hero .subtitle { font-size: .98rem; }
+            .hero-proof { gap: 10px 14px; font-size: .68rem; }
+            .product-preview { padding: 6px; border-radius: 12px; }
+            .preview-layout { grid-template-columns: 78px minmax(0, 1fr); min-height: 275px; }
+            .preview-side { padding: 13px 5px; }
+            .preview-main { padding: 12px 9px; }
+            .preview-stats { gap: 5px; }
+            .preview-stat { padding: 7px 6px; }
+            .preview-stat span { font-size: .46rem; }
+            .preview-record { gap: 4px; font-size: .45rem; }
+            .preview-record strong { font-size: .47rem; }
+            .features { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+            .feature { padding: 16px 12px; }
+            .solution, .use-cases, .benefits { padding: 58px 0; }
+            .benefit-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -380,19 +767,62 @@
     <header class="header">
         <nav class="nav container">
             <div class="logo">🔐 <strong>SnowGuard</strong></div>
-            <div>
-                <a href="#solution" style="text-decoration: none; color: #22c55e; margin-right: 1.5rem; font-weight: bold; font-size: 1.1rem;">Solution</a>
-                <a href="#benefits" style="text-decoration: none; color: #22c55e; font-weight: bold; font-size: 1.1rem;">Benefits</a>
+            <div class="nav-links">
+                <a href="#solution">Platform</a>
+                <a href="#use-cases">Use cases</a>
+                <a href="#benefits">Benefits</a>
+                <a href="snowguard/app/index.html" data-demo-launch target="_blank" rel="noopener" class="nav-demo-link">Open demo <span aria-hidden="true">↗</span></a>
             </div>
         </nav>
     </header>
 
     <!-- Hero Section -->
     <section class="hero">
-        <div class="container">
-            <h1><strong>SnowGuard</strong></h1>
-            <p class="subtitle">The Modern Approach to Enterprise Access Control</p>
-            <p style="font-size: 1.1rem; opacity: 0.8;">From Chaos to Control: Revolutionizing Permission Management with <strong>SnowGuard</strong></p>
+        <div class="container hero-grid">
+            <div class="hero-copy">
+                <div class="hero-eyebrow"><span></span> Role-based access, made manageable</div>
+                <h1>Secure data access.<br><span>Without the chaos.</span></h1>
+                <p class="subtitle">SnowGuard gives data teams a clearer way to manage Snowflake permissions—from request and review to time-bound access and audit.</p>
+                <div class="hero-actions">
+                    <a href="snowguard/app/index.html" data-demo-launch target="_blank" rel="noopener" class="hero-primary">Explore the product demo <span aria-hidden="true">↗</span></a>
+                    <a href="#solution" class="hero-secondary">Discover the platform <span aria-hidden="true">↓</span></a>
+                </div>
+                <div class="hero-proof">
+                    <span><b>✓</b> Metadata-driven</span>
+                    <span><b>✓</b> Audit-ready workflows</span>
+                    <span><b>✓</b> Built for Snowflake</span>
+                </div>
+            </div>
+
+            <div class="product-preview" aria-label="SnowGuard access management console preview">
+                <div class="preview-window">
+                    <div class="preview-chrome">
+                        <span class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <span>snowguard / access console</span>
+                        <span class="preview-live"><i></i> SAMPLE WORKSPACE</span>
+                    </div>
+                    <div class="preview-layout">
+                        <aside class="preview-side">
+                            <div class="preview-brand">❄ SNOWGUARD</div>
+                            <div class="preview-menu"><span>▦ Overview</span><span>▤ Permissions</span><span>♙ Roles</span><span>◷ Audit trail</span><span>⟁ Dry-run</span></div>
+                        </aside>
+                        <div class="preview-main">
+                            <div class="preview-title"><div><strong>Access overview</strong><small>Product &amp; sales data model</small></div><span class="preview-label">DEMO DATA</span></div>
+                            <div class="preview-stats">
+                                <div class="preview-stat"><span>Active permissions</span><strong>08</strong></div>
+                                <div class="preview-stat"><span>Roles in scope</span><strong>05</strong></div>
+                                <div class="preview-stat"><span>Protected assets</span><strong>07</strong></div>
+                            </div>
+                            <div class="preview-section-title"><span>Recent access</span><span>View all&nbsp; →</span></div>
+                            <div class="preview-record"><strong>T_FACT_SALES</strong><span>ANALYST_ROLE</span><span class="preview-chip">SELECT</span></div>
+                            <div class="preview-record"><strong>T_SALES_SUMMARY</strong><span>MANAGER_ROLE</span><span class="preview-chip">SELECT</span></div>
+                            <div class="preview-record"><strong>T_DIM_PRODUCT</strong><span>ENGINEER_ROLE</span><span class="preview-chip">ALL</span></div>
+                            <div class="preview-chart" aria-hidden="true"><i style="height:42%"></i><i style="height:70%"></i><i style="height:54%"></i><i style="height:88%"></i><i style="height:63%"></i><i style="height:76%"></i><i style="height:51%"></i><i style="height:94%"></i><i style="height:67%"></i><i style="height:82%"></i><i style="height:58%"></i><i style="height:73%"></i></div>
+                            <div class="preview-caption">Illustrative product preview · sample records</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -400,18 +830,12 @@
     <section class="solution" id="solution">
         <div class="container">
             <div class="solution-content">
-                <h2>Our Solution</h2>
-                <a href="https://snowguard.streamlit.app/" target="_blank" class="blink-button">🚀 Open Live App</a>
+                <h2>One workflow. Clearer access.</h2>
                 <p>
-                    <strong>SnowGuard</strong> delivers an enterprise-class security platform that manages 
-                    role-based access control with metadata-driven automation and comprehensive auditing. 
-                    The solution supports bulk permission management, temporal access control, and dry-run 
-                    testing with complete audit trails for individual data access no matter where it is stored and used.
+                    <strong>SnowGuard</strong> brings role-based access management into a single, metadata-driven workflow. Teams can organize permissions around business roles, apply time-bound access, and review changes with a consistent audit trail.
                 </p>
                 <p>
-                    These controls are recognized by industry compliance frameworks and security standards 
-                    as the best way to manage data access. As a transparent solution, the framework easily supports 
-                    enterprise use cases with minimal impact on performance and existing workflows.
+                    Give administrators a clearer view of who can access which data, while making routine access requests easier to manage and review.
                 </p>
             </div>
             
@@ -446,10 +870,98 @@
         </div>
     </section>
 
-    <!-- Use Cases -->
-    <section class="use-cases">
+    <!-- Browser-only SnowGuard demo; all changes are simulated and stored locally. -->
+    <section class="demo-section" id="demo">
         <div class="container">
-            <h2>Use Cases</h2>
+            <div class="demo-heading">
+                <span class="demo-badge">● Demo mode · no Snowflake connection</span>
+                <h2>Explore SnowGuard</h2>
+                <p>Try common access-control workflows with sample product-sales data.</p>
+            </div>
+            <div class="demo-app">
+                <aside class="demo-sidebar" aria-label="Demo navigation">
+                    <div class="demo-brand">🔐 SnowGuard</div>
+                    <nav class="demo-nav">
+                        <button class="active" type="button" data-demo-view="dashboard">📊 Dashboard</button>
+                        <button type="button" data-demo-view="permissions">📋 Permissions</button>
+                        <button type="button" data-demo-view="add">➕ Add Permission</button>
+                        <button type="button" data-demo-view="audit">🔍 Audit Log</button>
+                        <button type="button" data-demo-view="dryrun">🧪 Dry Run</button>
+                    </nav>
+                </aside>
+                <main class="demo-content">
+                    <div id="demoNotice" class="demo-notice" role="status" aria-live="polite"></div>
+
+                    <section class="demo-panel active" data-demo-panel="dashboard">
+                        <div class="demo-topbar">
+                            <div><h3>Access overview</h3><p>Sample RBAC activity for the product-sales model</p></div>
+                            <button class="demo-button secondary" id="resetDemo" type="button">↺ Reset demo data</button>
+                        </div>
+                        <div class="demo-metrics">
+                            <div class="demo-metric"><span>Total permissions</span><strong id="metricTotal">—</strong></div>
+                            <div class="demo-metric"><span>Active permissions</span><strong id="metricActive">—</strong></div>
+                            <div class="demo-metric"><span>Roles</span><strong id="metricRoles">—</strong></div>
+                            <div class="demo-metric"><span>Audit events</span><strong id="metricEvents">—</strong></div>
+                        </div>
+                        <div class="demo-card">
+                            <h4>Permissions by role</h4>
+                            <div id="roleChart" class="role-bars"></div>
+                        </div>
+                        <div class="demo-card">
+                            <h4>Recent activity</h4>
+                            <div class="demo-table-wrap"><table class="demo-table"><thead><tr><th>Action</th><th>Object</th><th>Role</th><th>Status</th></tr></thead><tbody id="recentActivity"></tbody></table></div>
+                        </div>
+                    </section>
+
+                    <section class="demo-panel" data-demo-panel="permissions">
+                        <div class="demo-topbar"><div><h3>Permission metadata</h3><p>Search and revoke sample grants; changes stay in this browser.</p></div></div>
+                        <div class="demo-toolbar">
+                            <input class="demo-input demo-search" id="permissionSearch" type="search" placeholder="Search table, role, database…" aria-label="Search permissions">
+                            <select class="demo-select" id="statusFilter" aria-label="Filter by status" style="width:auto; min-width:150px"><option value="ALL">All statuses</option><option value="ACTIVE">Active</option><option value="REVOKED">Revoked</option></select>
+                        </div>
+                        <div class="demo-card"><div class="demo-table-wrap"><table class="demo-table"><thead><tr><th>Database / schema</th><th>Table</th><th>Role</th><th>Privilege</th><th>Status</th><th>Action</th></tr></thead><tbody id="permissionRows"></tbody></table></div></div>
+                    </section>
+
+                    <section class="demo-panel" data-demo-panel="add">
+                        <div class="demo-topbar"><div><h3>Add permission</h3><p>Create a simulated grant in the demo data.</p></div></div>
+                        <form class="demo-card" id="permissionForm">
+                            <div class="demo-form-grid">
+                                <div class="demo-field"><label for="formDatabase">Database</label><input class="demo-input" id="formDatabase" name="database" value="SALES_PROD" required></div>
+                                <div class="demo-field"><label for="formSchema">Schema</label><input class="demo-input" id="formSchema" name="schema" value="ANALYTICS" required></div>
+                                <div class="demo-field"><label for="formTable">Table (T_ prefix)</label><input class="demo-input" id="formTable" name="table" placeholder="T_ORDER_ITEMS" required></div>
+                                <div class="demo-field"><label for="formRole">Role</label><input class="demo-input" id="formRole" name="role" placeholder="ANALYST_ROLE" required></div>
+                                <div class="demo-field"><label for="formPrivilege">Privilege</label><select class="demo-select" id="formPrivilege" name="privilege"><option>SELECT</option><option>INSERT</option><option>UPDATE</option><option>DELETE</option><option>ALL</option></select></div>
+                                <div class="demo-field"><label for="formEndDate">Optional end date</label><input class="demo-input" id="formEndDate" name="endDate" type="date"></div>
+                                <div class="demo-field full"><label for="formReason">Business justification</label><textarea class="demo-textarea" id="formReason" name="reason" rows="2" placeholder="Why does this role need access?"></textarea></div>
+                            </div>
+                            <div class="demo-form-actions"><button class="demo-button" type="submit">＋ Add demo permission</button><button class="demo-button secondary" type="button" id="previewGrant">Preview SQL</button></div>
+                        </form>
+                        <div class="demo-card" id="sqlPreview" hidden><h4>Simulated SQL preview</h4><code id="sqlPreviewText"></code><p class="demo-muted" style="margin-top:.6rem">Preview only. This statement is not sent to Snowflake.</p></div>
+                    </section>
+
+                    <section class="demo-panel" data-demo-panel="audit">
+                        <div class="demo-topbar"><div><h3>Audit log</h3><p>Local demo events generated by actions in this workspace.</p></div></div>
+                        <div class="demo-card"><div class="demo-table-wrap"><table class="demo-table"><thead><tr><th>Time</th><th>Operation</th><th>Object</th><th>Role</th><th>Result</th></tr></thead><tbody id="auditRows"></tbody></table></div></div>
+                    </section>
+
+                    <section class="demo-panel" data-demo-panel="dryrun">
+                        <div class="demo-topbar"><div><h3>Dry-run simulation</h3><p>Review an example change plan without applying Snowflake grants.</p></div></div>
+                        <div class="demo-card">
+                            <h4>Simulate the pending access plan</h4>
+                            <p class="demo-muted">The simulator checks demo metadata for duplicate active grants and reports the sample plan. It does not execute SQL.</p>
+                            <button class="demo-button" id="runDryRun" type="button" style="margin-top:1rem">Run simulation</button>
+                            <div id="dryRunResult" style="margin-top:1rem"></div>
+                        </div>
+                    </section>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases -->
+    <section class="use-cases" id="use-cases">
+        <div class="container">
+            <h2>Designed for real access workflows</h2>
             <div class="use-case-grid">
                 <div class="use-case">
                     <div class="use-case-icon">👥</div>
@@ -458,7 +970,13 @@
                     <a href="docs/RBAC_Framework_Handbook.html#use-case-1-onboarding-new-team-members" class="learn-more">Learn More</a>
                 </div>
                 <div class="use-case">
-                    <div class="use-case-icon">📊</div>
+                    <div class="use-case-icon audit-icon">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M8 3.75h7.25L20 8.5V19a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5.75a2 2 0 0 1 2-2Z" />
+                            <path d="M15 4v5h5M9.5 12h5M9.5 15h2.5" />
+                            <path d="m14.2 18 1.7 1.6 3.3-3.5" />
+                        </svg>
+                    </div>
                     <h3>Compliance & Audit Management</h3>
                     <p>Generate compliance reports and audit trails with one-click exports for regulatory requirements and security audits.</p>
                     <a href="docs/RBAC_Framework_Handbook.html#use-case-3-soc-2--hipaa-audit-prep" class="learn-more">Learn More</a>
@@ -520,6 +1038,7 @@
                         <p>Seamlessly integrate with Snowflake's dynamic data masking policies to add an extra layer of data protection and control sensitive information access.</p>
                     </div>
                 </div>
+            </div>
         </div>
     </section>
 
@@ -528,22 +1047,204 @@
         <div class="container">
             <h2>Ready to Transform Your Access Control?</h2>
             <p>Deploy SnowGuard and see immediate results in compliance, efficiency, and security.</p>
-            <a href="QUICK_START_GUIDE.html" class="cta-button">Get Started Now</a>
+            <a href="snowguard/app/index.html" data-demo-launch target="_blank" rel="noopener" class="cta-button">Launch Interactive Demo ↗</a>
         </div>
     </section>
 
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <div class="footer-links">
-                <a href="README.html">Documentation</a>
-                <a href="docs/RBAC_Framework_Handbook.html">Architecture Guide</a>
-                <a href="database/INSTALL_RBAC_METADATA.ddl">Installation Script</a>
-                <a href="app/main.py">Python Dashboard</a>
-                <a href="DOCUMENTATION_INDEX.html">All Resources</a>
-            </div>
-            <p>&copy; 2025 <strong>SnowGuard</strong> by <a href="https://www.atanuconsulting.in" style="color: #22c55e; text-decoration: none;">www.atanuconsulting.in</a></p>
+            <p>&copy; 2026 <strong>SnowGuard</strong>. All rights reserved.</p>
         </div>
     </footer>
+    <script>
+        document.querySelectorAll('[data-demo-launch]').forEach((link) => {
+            const route = window.location.protocol === 'file:'
+                ? 'snowguard/app/index.html'
+                : 'snowguard/app/';
+            link.href = new URL(route, document.baseURI).href;
+        });
+    </script>
+    <script>
+        (() => {
+            const storageKey = 'snowguard-browser-demo-v1';
+            const initialState = {
+                permissions: [
+                    { id: 1, database: 'SALES_PROD', schema: 'ANALYTICS', table: 'T_DIM_CUSTOMER', role: 'ANALYST_ROLE', privilege: 'SELECT', status: 'ACTIVE', reason: 'Customer analysis', endDate: '' },
+                    { id: 2, database: 'SALES_PROD', schema: 'ANALYTICS', table: 'T_FACT_SALES', role: 'ANALYST_ROLE', privilege: 'SELECT', status: 'ACTIVE', reason: 'Sales reporting', endDate: '' },
+                    { id: 3, database: 'SALES_PROD', schema: 'REPORTS', table: 'T_SALES_SUMMARY', role: 'MANAGER_ROLE', privilege: 'SELECT', status: 'ACTIVE', reason: 'Management reporting', endDate: '' },
+                    { id: 4, database: 'SALES_PROD', schema: 'ANALYTICS', table: 'T_DIM_PRODUCT', role: 'ENGINEER_ROLE', privilege: 'ALL', status: 'ACTIVE', reason: 'Product model maintenance', endDate: '' },
+                    { id: 5, database: 'SALES_DEV', schema: 'ANALYTICS', table: 'T_ORDER_ITEMS', role: 'ENGINEER_ROLE', privilege: 'ALL', status: 'ACTIVE', reason: 'Development testing', endDate: '' },
+                    { id: 6, database: 'SALES_PROD', schema: 'ANALYTICS', table: 'T_INVENTORY', role: 'OPS_ROLE', privilege: 'SELECT', status: 'ACTIVE', reason: 'Inventory operations', endDate: '' }
+                ],
+                audit: [
+                    { operation: 'GRANT', database: 'SALES_PROD', schema: 'ANALYTICS', table: 'T_DIM_CUSTOMER', role: 'ANALYST_ROLE', result: 'SUCCESS', time: new Date(Date.now() - 86400000 * 2).toISOString() },
+                    { operation: 'GRANT', database: 'SALES_PROD', schema: 'REPORTS', table: 'T_SALES_SUMMARY', role: 'MANAGER_ROLE', result: 'SUCCESS', time: new Date(Date.now() - 86400000).toISOString() },
+                    { operation: 'DRY_RUN', database: 'SALES_DEV', schema: 'ANALYTICS', table: 'T_ORDER_ITEMS', role: 'ENGINEER_ROLE', result: 'NO CHANGES APPLIED', time: new Date(Date.now() - 3600000 * 3).toISOString() }
+                ]
+            };
+
+            const cloneInitialState = () => JSON.parse(JSON.stringify(initialState));
+            let state;
+            try {
+                const saved = localStorage.getItem(storageKey);
+                state = saved ? JSON.parse(saved) : cloneInitialState();
+                if (!Array.isArray(state.permissions) || !Array.isArray(state.audit)) state = cloneInitialState();
+            } catch (error) {
+                state = cloneInitialState();
+            }
+
+            const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            })[char]);
+
+            const notice = (message) => {
+                const element = document.getElementById('demoNotice');
+                element.textContent = message;
+                element.classList.add('visible');
+                window.clearTimeout(notice.timer);
+                notice.timer = window.setTimeout(() => element.classList.remove('visible'), 4200);
+            };
+
+            const persist = () => {
+                try { localStorage.setItem(storageKey, JSON.stringify(state)); }
+                catch (error) { notice('Demo changes are temporary in this browser session; local storage is unavailable.'); }
+            };
+
+            const formatTime = (value) => {
+                const date = new Date(value);
+                return Number.isNaN(date.getTime()) ? '—' : date.toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+            };
+
+            const render = () => {
+                const active = state.permissions.filter((item) => item.status === 'ACTIVE');
+                const roles = [...new Set(active.map((item) => item.role))];
+                document.getElementById('metricTotal').textContent = state.permissions.length;
+                document.getElementById('metricActive').textContent = active.length;
+                document.getElementById('metricRoles').textContent = roles.length;
+                document.getElementById('metricEvents').textContent = state.audit.length;
+
+                const roleCounts = roles.map((role) => ({ role, count: active.filter((item) => item.role === role).length }));
+                const maxRoleCount = Math.max(1, ...roleCounts.map((item) => item.count));
+                document.getElementById('roleChart').innerHTML = roleCounts.length
+                    ? roleCounts.map(({ role, count }) => `<div class="role-bar-row"><span>${escapeHTML(role)}</span><div class="role-bar-track"><div class="role-bar-fill" style="width:${(count / maxRoleCount) * 100}%"></div></div><strong>${count}</strong></div>`).join('')
+                    : '<p class="demo-muted">No active permissions to chart.</p>';
+
+                const recent = [...state.audit].sort((a, b) => new Date(b.time) - new Date(a.time)).slice(0, 5);
+                document.getElementById('recentActivity').innerHTML = recent.length
+                    ? recent.map((item) => `<tr><td>${escapeHTML(item.operation)}</td><td>${escapeHTML(item.table)}</td><td>${escapeHTML(item.role)}</td><td><span class="demo-status">${escapeHTML(item.result)}</span></td></tr>`).join('')
+                    : '<tr><td colspan="4" class="demo-muted">No activity yet.</td></tr>';
+
+                renderPermissions();
+                document.getElementById('auditRows').innerHTML = state.audit.length
+                    ? [...state.audit].sort((a, b) => new Date(b.time) - new Date(a.time)).map((item) => `<tr><td>${escapeHTML(formatTime(item.time))}</td><td>${escapeHTML(item.operation)}</td><td>${escapeHTML(`${item.database}.${item.schema}.${item.table}`)}</td><td>${escapeHTML(item.role)}</td><td>${escapeHTML(item.result)}</td></tr>`).join('')
+                    : '<tr><td colspan="5" class="demo-muted">No audit events yet.</td></tr>';
+            };
+
+            const renderPermissions = () => {
+                const query = (document.getElementById('permissionSearch')?.value || '').trim().toLowerCase();
+                const filter = document.getElementById('statusFilter')?.value || 'ALL';
+                const rows = state.permissions.filter((item) => {
+                    const searchable = `${item.database} ${item.schema} ${item.table} ${item.role} ${item.privilege}`.toLowerCase();
+                    return (!query || searchable.includes(query)) && (filter === 'ALL' || item.status === filter);
+                });
+                document.getElementById('permissionRows').innerHTML = rows.length
+                    ? rows.map((item) => `<tr><td>${escapeHTML(item.database)}.${escapeHTML(item.schema)}</td><td>${escapeHTML(item.table)}</td><td>${escapeHTML(item.role)}</td><td>${escapeHTML(item.privilege)}</td><td><span class="demo-status${item.status === 'REVOKED' ? ' revoked' : ''}">${escapeHTML(item.status)}</span></td><td>${item.status === 'ACTIVE' ? `<button class="demo-button danger small" type="button" data-revoke="${Number(item.id)}">Revoke</button>` : '—'}</td></tr>`).join('')
+                    : '<tr><td colspan="6" class="demo-muted">No matching permissions.</td></tr>';
+            };
+
+            const addAudit = (operation, permission, result = 'SUCCESS') => {
+                state.audit.push({ operation, database: permission.database, schema: permission.schema, table: permission.table, role: permission.role, result, time: new Date().toISOString() });
+            };
+
+            document.querySelectorAll('[data-demo-view]').forEach((button) => {
+                button.addEventListener('click', () => {
+                    document.querySelectorAll('[data-demo-view]').forEach((item) => item.classList.toggle('active', item === button));
+                    document.querySelectorAll('[data-demo-panel]').forEach((panel) => panel.classList.toggle('active', panel.dataset.demoPanel === button.dataset.demoView));
+                });
+            });
+
+            document.getElementById('permissionSearch').addEventListener('input', renderPermissions);
+            document.getElementById('statusFilter').addEventListener('change', renderPermissions);
+
+            document.getElementById('permissionRows').addEventListener('click', (event) => {
+                const button = event.target.closest('[data-revoke]');
+                if (!button) return;
+                const permission = state.permissions.find((item) => item.id === Number(button.dataset.revoke));
+                if (!permission || permission.status !== 'ACTIVE') return;
+                permission.status = 'REVOKED';
+                addAudit('REVOKE', permission);
+                persist();
+                render();
+                notice(`Demo revoke recorded for ${permission.table} → ${permission.role}. No Snowflake change was made.`);
+            });
+
+            const formValues = () => {
+                const form = document.getElementById('permissionForm');
+                const values = new FormData(form);
+                let table = String(values.get('table') || '').trim().toUpperCase().replace(/\s+/g, '_');
+                if (table && !table.startsWith('T_')) table = `T_${table}`;
+                return {
+                    database: String(values.get('database') || '').trim().toUpperCase(),
+                    schema: String(values.get('schema') || '').trim().toUpperCase(),
+                    table,
+                    role: String(values.get('role') || '').trim().toUpperCase(),
+                    privilege: String(values.get('privilege') || 'SELECT').toUpperCase(),
+                    endDate: String(values.get('endDate') || ''),
+                    reason: String(values.get('reason') || '').trim()
+                };
+            };
+
+            document.getElementById('permissionForm').addEventListener('submit', (event) => {
+                event.preventDefault();
+                const permission = formValues();
+                if (!permission.database || !permission.schema || !permission.table || !permission.role) {
+                    notice('Complete the database, schema, table, and role fields.');
+                    return;
+                }
+                permission.id = Math.max(0, ...state.permissions.map((item) => Number(item.id) || 0)) + 1;
+                permission.status = 'ACTIVE';
+                state.permissions.push(permission);
+                addAudit('GRANT', permission);
+                persist();
+                render();
+                event.target.reset();
+                document.getElementById('formDatabase').value = 'SALES_PROD';
+                document.getElementById('formSchema').value = 'ANALYTICS';
+                notice(`Demo permission added for ${permission.table} → ${permission.role}. It remains local to this browser.`);
+            });
+
+            document.getElementById('previewGrant').addEventListener('click', () => {
+                const permission = formValues();
+                const preview = document.getElementById('sqlPreview');
+                document.getElementById('sqlPreviewText').textContent = `GRANT ${permission.privilege} ON TABLE ${permission.database || 'DATABASE'}.${permission.schema || 'SCHEMA'}.${permission.table || 'T_TABLE'} TO ROLE ${permission.role || 'ROLE_NAME'};`;
+                preview.hidden = false;
+            });
+
+            document.getElementById('runDryRun').addEventListener('click', () => {
+                const active = state.permissions.filter((item) => item.status === 'ACTIVE');
+                const keys = active.map((item) => `${item.database}.${item.schema}.${item.table}.${item.role}.${item.privilege}`);
+                const duplicates = keys.length - new Set(keys).size;
+                const missingPrefix = active.filter((item) => !item.table.startsWith('T_')).length;
+                const result = document.getElementById('dryRunResult');
+                result.innerHTML = `<div class="demo-card"><strong style="color:#bbf7d0">Simulation complete — no changes applied</strong><ul style="margin:.7rem 0 0 1.2rem;color:#cbd5e1"><li>${active.length} active permission records scanned</li><li>${duplicates} duplicate active grant${duplicates === 1 ? '' : 's'} found</li><li>${missingPrefix} table name${missingPrefix === 1 ? '' : 's'} missing the T_ prefix</li><li>0 statements sent to Snowflake</li></ul></div>`;
+                const sample = { database: 'SALES_PROD', schema: 'ANALYTICS', table: 'T_DRY_RUN_SAMPLE', role: 'ANALYST_ROLE' };
+                addAudit('DRY_RUN', sample, 'NO CHANGES APPLIED');
+                persist();
+                render();
+            });
+
+            document.getElementById('resetDemo').addEventListener('click', () => {
+                state = cloneInitialState();
+                try { localStorage.removeItem(storageKey); } catch (error) { /* Continue with in-memory reset. */ }
+                render();
+                document.getElementById('dryRunResult').textContent = '';
+                document.getElementById('sqlPreview').hidden = true;
+                notice('Demo data has been reset to the original sample records.');
+            });
+
+            render();
+        })();
+    </script>
 </body>
 </html>
