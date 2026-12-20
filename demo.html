@@ -201,6 +201,44 @@
         .form-field.full { grid-column: 1 / -1; }
         .form-textarea { min-height: 80px; resize: vertical; }
         .form-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
+        .table-picker { position: relative; }
+        .table-picker-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 42px; padding: 9px 11px; color: #b7c8bf; border: 1px solid #2a3a3b; border-radius: 8px; background: #0b1316; text-align: left; }
+        .table-picker-toggle:hover, .table-picker.open .table-picker-toggle { border-color: #42bd7a; }
+        .table-picker-menu { position: absolute; z-index: 8; top: calc(100% + 6px); left: 0; width: 100%; max-height: 255px; overflow: hidden; border: 1px solid #34463a; border-radius: 10px; background: #101a14; box-shadow: var(--shadow); }
+        .table-picker-menu[hidden] { display: none; }
+        .table-picker-search { width: 100%; padding: 10px; color: var(--text); border: 0; border-bottom: 1px solid #2a3a31; outline: 0; background: #0b1310; }
+        .table-picker-options { max-height: 205px; overflow-y: auto; padding: 5px; }
+        .table-option { display: flex; align-items: center; gap: 9px; padding: 8px; color: #c5d4cb; border-radius: 6px; cursor: pointer; font-size: 11px; }
+        .table-option:hover { background: #19271d; }
+        .table-option input { accent-color: var(--green); }
+        .selected-tables { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+        .selected-table-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; color: #c1e9d1; border: 1px solid #2c4936; border-radius: 99px; background: #14251a; font-size: 10px; }
+        .selected-table-chip button { padding: 0; color: #9dc9ac; border: 0; background: transparent; cursor: pointer; }
+        .assistant-card { margin-bottom: 20px; padding: 13px; border: 1px solid #2b4937; border-radius: 11px; background: linear-gradient(145deg, rgba(28,57,38,.44), rgba(15,24,18,.9)); }
+        .assistant-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; color: #dcebe2; font-size: 12px; font-weight: 750; }
+        .assistant-mark { display: grid; width: 25px; height: 25px; place-items: center; color: #062012; border-radius: 8px; background: linear-gradient(145deg, #70eca8, #35bd75); font-size: 13px; }
+        .assistant-caption { margin: 0 0 10px; color: #91a497; font-size: 10px; }
+        .assistant-messages { display: grid; gap: 7px; max-height: 145px; overflow-y: auto; margin-bottom: 9px; }
+        .assistant-message { padding: 8px 9px; color: #bdd2c4; border: 1px solid #293d30; border-radius: 8px 8px 8px 2px; background: #111b14; font-size: 10px; }
+        .assistant-message.user { color: #d9e7de; border-color: #315940; border-radius: 8px 8px 2px 8px; background: #17271c; }
+        .assistant-input { width: 100%; min-height: 70px; padding: 9px; color: var(--text); border: 1px solid #2a3a31; border-radius: 8px; outline: 0; background: #0b1310; font: inherit; font-size: 10px; resize: vertical; }
+        .assistant-input:focus { border-color: #42bd7a; }
+        .assistant-actions { display: flex; justify-content: flex-end; gap: 7px; margin-top: 8px; }
+        .assistant-example { display: inline-block; margin-top: 8px; color: #83c69b; font-size: 9px; cursor: pointer; }
+        .assistant-example:hover { color: #b7f2cb; }
+        .bulk-divider { display: flex; align-items: center; gap: 12px; margin: 20px 0; color: #82948a; font-size: 10px; text-transform: uppercase; letter-spacing: .1em; }
+        .bulk-divider::before, .bulk-divider::after { height: 1px; flex: 1; background: #293a30; content: ""; }
+        .bulk-import { padding: 15px; border: 1px dashed #3a5545; border-radius: 10px; background: rgba(57,217,138,.035); }
+        .bulk-import-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+        .bulk-import-head h3 { margin: 0; color: #e0ebe5; font-size: 13px; }
+        .bulk-import-head p { margin: 4px 0 0; color: #8fa095; font-size: 10px; }
+        .file-input { width: 100%; padding: 9px; color: #aab9b1; border: 1px solid #2a3a3b; border-radius: 8px; background: #0b1316; font-size: 11px; }
+        .import-summary { margin: 10px 0; color: #b7d9c5; font-size: 11px; }
+        .import-preview-wrap { max-height: 240px; overflow: auto; border: 1px solid #293a30; border-radius: 8px; }
+        .import-preview { width: 100%; border-collapse: collapse; font-size: 10px; }
+        .import-preview th, .import-preview td { padding: 7px 8px; border-bottom: 1px solid #293a30; text-align: left; white-space: nowrap; }
+        .import-error { color: #ffaaaa; }
+        .import-success { color: #9be4b6; }
         .callout { padding: 13px 15px; color: #b9daca; border: 1px solid rgba(57,217,138,.2); border-radius: 10px; background: rgba(57,217,138,.055); font-size: 11px; }
         .callout strong { color: #ddffeb; }
         .form-layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(250px, .7fr); gap: 15px; }
@@ -302,6 +340,7 @@
             .filter-input { width: 100%; }
             .form-grid { grid-template-columns: 1fr; gap: 13px; }
             .form-field.full { grid-column: auto; }
+            .bulk-import-head { flex-direction: column; }
             .table-footer { align-items: flex-start; flex-direction: column; }
             .env-pill { font-size: 10px; }
             .chart-area { height: 150px; }
@@ -443,19 +482,53 @@
                             <div class="panel-heading"><div><h2>Permission details</h2><p>Required fields are marked in the form.</p></div><span class="demo-status">REQUEST PREVIEW</span></div>
                             <form id="permissionForm">
                                 <div class="form-grid">
-                                    <div class="form-field"><label class="form-label" for="databaseInput">Database</label><input class="form-input" id="databaseInput" name="database" value="SALES_PROD" required></div>
-                                    <div class="form-field"><label class="form-label" for="schemaInput">Schema</label><input class="form-input" id="schemaInput" name="schema" value="ANALYTICS" required></div>
-                                    <div class="form-field"><label class="form-label" for="tableInput">Table name</label><input class="form-input" id="tableInput" name="table" placeholder="T_ORDER_ITEMS" required><small class="demo-muted">Table names are normalized to the T_ prefix.</small></div>
+                                    <div class="form-field"><label class="form-label" for="databaseInput">Database</label><select class="form-select" id="databaseInput" name="database" required></select></div>
+                                    <div class="form-field"><label class="form-label" for="schemaInput">Schema</label><select class="form-select" id="schemaInput" name="schema" required></select></div>
+                                    <div class="form-field full">
+                                        <label class="form-label" for="tablePickerToggle">Tables <span class="demo-muted">(select one or more)</span></label>
+                                        <div class="table-picker" id="tablePicker">
+                                            <button class="table-picker-toggle" id="tablePickerToggle" type="button" aria-expanded="false" aria-controls="tablePickerMenu"><span id="tablePickerLabel">Choose tables…</span><span aria-hidden="true">⌄</span></button>
+                                            <div class="table-picker-menu" id="tablePickerMenu" hidden>
+                                                <input class="table-picker-search" id="tablePickerSearch" type="search" placeholder="Search available tables…" aria-label="Search available tables">
+                                                <div class="table-picker-options" id="tablePickerOptions"></div>
+                                            </div>
+                                        </div>
+                                        <div class="selected-tables" id="selectedTables" aria-live="polite"></div>
+                                        <small class="demo-muted">Select existing tables; names use the T_ prefix.</small>
+                                    </div>
                                     <div class="form-field"><label class="form-label" for="roleInput">Target role</label><input class="form-input" id="roleInput" name="role" placeholder="ANALYST_ROLE" required></div>
                                     <div class="form-field"><label class="form-label" for="privilegeInput">Privilege</label><select class="form-select" id="privilegeInput" name="privilege"><option>SELECT</option><option>INSERT</option><option>UPDATE</option><option>DELETE</option><option>ALL</option></select></div>
                                     <div class="form-field"><label class="form-label" for="endDateInput">Access end date <span class="demo-muted">(optional)</span></label><input class="form-input" id="endDateInput" name="endDate" type="date"></div>
                                     <div class="form-field full"><label class="form-label" for="reasonInput">Business justification</label><textarea class="form-textarea" id="reasonInput" name="reason" placeholder="Describe the business need for this access…"></textarea></div>
                                 </div>
-                                <div class="form-actions"><button class="btn" type="submit">＋ Add permission</button><button class="btn secondary" id="previewSql" type="button">Preview SQL</button></div>
+                                <div class="form-actions"><button class="btn" type="submit">＋ Add permissions</button><button class="btn secondary" id="previewSql" type="button">Preview SQL</button></div>
                                 <pre class="sql-preview" id="sqlPreview" hidden></pre>
                             </form>
+                            <div class="bulk-divider">or upload a spreadsheet</div>
+                            <div class="bulk-import">
+                                <div class="bulk-import-head">
+                                    <div><h3>Bulk permission import</h3><p>Upload an Excel workbook (.xlsx/.xls) or CSV file. Review rows before adding them.</p></div>
+                                    <button class="btn secondary small" id="downloadImportTemplate" type="button">↓ Excel template</button>
+                                </div>
+                                <input class="file-input" id="permissionFile" type="file" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" aria-label="Upload permission spreadsheet">
+                                <div class="import-summary" id="importSummary" aria-live="polite">Expected columns: database_name, schema_name, table_name, role_name, permission_type, effective_end_date, description</div>
+                                <div id="importPreviewContainer" hidden>
+                                    <div class="import-preview-wrap"><table class="import-preview"><thead><tr><th>Database</th><th>Schema</th><th>Table</th><th>Role</th><th>Privilege</th><th>Validation</th></tr></thead><tbody id="importPreviewRows"></tbody></table></div>
+                                    <div class="form-actions"><button class="btn" id="importPermissions" type="button" disabled>＋ Add valid rows</button><button class="btn secondary" id="clearImport" type="button">Clear file</button></div>
+                                </div>
+                            </div>
                         </section>
                         <aside class="panel">
+                            <div class="assistant-card">
+                                <div class="assistant-head"><span class="assistant-mark">✦</span><span>Access request assistant</span></div>
+                                <p class="assistant-caption">Describe the tables you need; matching database, schema, and tables will be selected for you.</p>
+                                <div class="assistant-messages" id="assistantMessages" aria-live="polite"><div class="assistant-message">Try: “Add all tables under DEMO schema that start with T_MBR.”</div></div>
+                                <label class="form-label" for="assistantPrompt">Your request</label>
+                                <textarea class="assistant-input" id="assistantPrompt" placeholder="Describe a database, schema, or table prefix…"></textarea>
+                                <div class="assistant-actions"><button class="btn small" id="applyAssistantRequest" type="button">Apply selections</button></div>
+                                <span class="assistant-example" id="useAssistantExample">Use example request</span>
+                                <p class="assistant-caption" style="margin:8px 0 0">Local preview parser · review selections before submitting.</p>
+                            </div>
                             <div class="panel-heading"><div><h2>Before granting</h2><p>Quick least-privilege checklist</p></div></div>
                             <div class="check-list">
                                 <div class="check-row"><span class="check-mark">✓</span><span>Confirm the role has a clear business owner.</span></div>
@@ -503,6 +576,7 @@
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-icon">✓</span><span id="toastMessage"></span></div>
 
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
     <script>
         (() => {
             const seed = {
@@ -583,8 +657,8 @@
             const showView = (name) => {
                 document.querySelectorAll('[data-page]').forEach((view) => view.classList.toggle('active', view.dataset.page === name));
                 document.querySelectorAll('[data-view]').forEach((button) => button.classList.toggle('active', button.dataset.view === name));
-                const activeButton = document.querySelector(`[data-view="${name}"]`);
-                document.getElementById('currentCrumb').textContent = activeButton ? activeButton.textContent.trim().replace(/^\S+\s*/, '') : 'Overview';
+                const viewLabels = { overview: 'Overview', permissions: 'Permissions', add: 'Grant access', audit: 'Audit trail', simulation: 'Dry-run' };
+                document.getElementById('currentCrumb').textContent = viewLabels[name] || 'Overview';
                 if (name === 'permissions') renderPermissions();
                 if (name === 'audit') renderAudit();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -612,30 +686,340 @@
                 render(); toast(`Access revoked for ${record.table}; the workspace has been updated.`);
             });
 
+            const tableCatalog = [
+                ...state.permissions.map(({ database, schema, table }) => ({ database, schema, table })),
+                ...[
+                    ['SALES_PROD', 'ANALYTICS', 'T_CUSTOMER_ORDERS'], ['SALES_PROD', 'ANALYTICS', 'T_ORDER_HEADER'],
+                    ['SALES_PROD', 'ANALYTICS', 'T_ORDER_LINES'], ['SALES_PROD', 'ANALYTICS', 'T_PAYMENT_TRANSACTIONS'],
+                    ['SALES_PROD', 'ANALYTICS', 'T_PRODUCT_CATALOG'], ['SALES_PROD', 'ANALYTICS', 'T_RETURN_ITEMS'],
+                    ['SALES_PROD', 'ANALYTICS', 'T_STORE_LOCATIONS'], ['SALES_PROD', 'DEMO', 'T_MBR_DIM'],
+                    ['SALES_PROD', 'DEMO', 'T_MBR_ADDRESS'], ['SALES_PROD', 'DEMO', 'T_MBR_HISTORY'],
+                    ['SALES_PROD', 'DEMO', 'T_MBR_CONTACT'], ['SALES_PROD', 'DEMO', 'T_MBR_PREFERENCE'],
+                    ['SALES_DEV', 'ANALYTICS', 'T_ORDER_HEADER'], ['SALES_DEV', 'ANALYTICS', 'T_STAGING_SALES']
+                ].map(([database, schema, table]) => ({ database, schema, table }))
+            ].filter((item, index, list) => list.findIndex((entry) => entry.database === item.database && entry.schema === item.schema && entry.table === item.table) === index);
+            const databaseInput = document.getElementById('databaseInput');
+            const schemaInput = document.getElementById('schemaInput');
+            const databases = [...new Set(tableCatalog.map((item) => item.database))].sort();
+            databaseInput.innerHTML = databases.map((database) => `<option value="${safe(database)}">${safe(database)}</option>`).join('');
+            databaseInput.value = databases.includes('SALES_PROD') ? 'SALES_PROD' : databases[0];
+            const populateSchemas = (database, preferredSchema = '') => {
+                const schemas = [...new Set(tableCatalog.filter((item) => item.database === database).map((item) => item.schema))].sort();
+                schemaInput.innerHTML = schemas.map((schema) => `<option value="${safe(schema)}">${safe(schema)}</option>`).join('');
+                schemaInput.value = schemas.includes(preferredSchema) ? preferredSchema : (schemas.includes('ANALYTICS') ? 'ANALYTICS' : schemas[0] || '');
+            };
+            populateSchemas(databaseInput.value, 'ANALYTICS');
+            const selectedTables = new Set();
+            const tablePicker = document.getElementById('tablePicker');
+            const tablePickerMenu = document.getElementById('tablePickerMenu');
+            const renderTablePicker = () => {
+                const search = document.getElementById('tablePickerSearch').value.trim().toLowerCase();
+                const options = tableCatalog.filter((item) => item.database === databaseInput.value && item.schema === schemaInput.value && item.table.toLowerCase().includes(search));
+                document.getElementById('tablePickerOptions').innerHTML = options.map(({ table }) => `<label class="table-option"><input type="checkbox" value="${safe(table)}" ${selectedTables.has(table) ? 'checked' : ''}><span>${safe(table)}</span></label>`).join('') || '<span class="demo-muted" style="display:block;padding:10px">No matching tables in this schema.</span>';
+                document.getElementById('tablePickerLabel').textContent = selectedTables.size ? `${selectedTables.size} table${selectedTables.size === 1 ? '' : 's'} selected` : 'Choose tables…';
+                document.getElementById('selectedTables').innerHTML = [...selectedTables].map((table) => `<span class="selected-table-chip">${safe(table)}<button type="button" data-remove-table="${safe(table)}" aria-label="Remove ${safe(table)}">×</button></span>`).join('');
+            };
+            renderTablePicker();
+            databaseInput.addEventListener('change', () => {
+                populateSchemas(databaseInput.value);
+                selectedTables.clear();
+                renderTablePicker();
+            });
+            schemaInput.addEventListener('change', () => {
+                selectedTables.clear();
+                renderTablePicker();
+            });
+            document.getElementById('tablePickerToggle').addEventListener('click', () => {
+                const open = tablePickerMenu.hidden;
+                tablePickerMenu.hidden = !open;
+                tablePicker.classList.toggle('open', open);
+                document.getElementById('tablePickerToggle').setAttribute('aria-expanded', String(open));
+                if (open) document.getElementById('tablePickerSearch').focus();
+            });
+            document.getElementById('tablePickerSearch').addEventListener('input', renderTablePicker);
+            document.getElementById('tablePickerOptions').addEventListener('change', (event) => {
+                if (event.target.matches('input[type="checkbox"]')) {
+                    if (event.target.checked) selectedTables.add(event.target.value);
+                    else selectedTables.delete(event.target.value);
+                    renderTablePicker();
+                }
+            });
+            document.getElementById('selectedTables').addEventListener('click', (event) => {
+                const button = event.target.closest('[data-remove-table]');
+                if (!button) return;
+                selectedTables.delete(button.dataset.removeTable);
+                renderTablePicker();
+            });
+            document.addEventListener('click', (event) => {
+                if (!tablePicker.contains(event.target)) {
+                    tablePickerMenu.hidden = true;
+                    tablePicker.classList.remove('open');
+                    document.getElementById('tablePickerToggle').setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            const addAssistantMessage = (message, type = 'assistant') => {
+                const conversation = document.getElementById('assistantMessages');
+                const bubble = document.createElement('div');
+                bubble.className = `assistant-message${type === 'user' ? ' user' : ''}`;
+                bubble.textContent = message;
+                conversation.appendChild(bubble);
+                conversation.scrollTop = conversation.scrollHeight;
+            };
+            const applyNaturalLanguageSelection = () => {
+                const prompt = document.getElementById('assistantPrompt').value.trim();
+                if (!prompt) {
+                    addAssistantMessage('Describe a database or schema, and optionally a table prefix. For example: “all tables under DEMO schema starting with T_MBR.”');
+                    return;
+                }
+                addAssistantMessage(prompt, 'user');
+                const databaseMatch = prompt.match(/\b(?:database|db)\s+(?:named\s+)?([a-z0-9_]+)/i) || prompt.match(/\bfrom\s+([a-z0-9_]+)\s+database\b/i);
+                const schemaMatch = prompt.match(/\b(?:under|within|in)\s+(?:the\s+)?([a-z0-9_]+)\s+schema\b|\bschema\s+(?:named\s+)?([a-z0-9_]+)/i);
+                const prefixMatch = prompt.match(/\b(?:start(?:s|ing)?\s+with|begin(?:s|ning)?\s+with|prefix(?:\s+(?:is|of))?\s*[:=]?)\s*([a-z0-9_]+)/i);
+                const requestedDatabase = databaseMatch ? databaseMatch[1].toUpperCase() : databaseInput.value;
+                const requestedSchema = schemaMatch ? (schemaMatch[1] || schemaMatch[2]).toUpperCase() : schemaInput.value;
+                const requestedPrefix = prefixMatch ? normalizeTableName(prefixMatch[1].replace(/[.,;:]+$/, '')) : '';
+                const allTablesRequested = /\b(all|every)\s+tables?\b/i.test(prompt);
+                const explicitTables = tableCatalog.filter((item) => new RegExp(`\\b${item.table.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(prompt));
+                const knownDatabase = databases.includes(requestedDatabase);
+
+                if (!knownDatabase) {
+                    addAssistantMessage(`I couldn’t find database ${requestedDatabase} in the available catalog. Choose a database from the dropdown or name one of the listed databases.`);
+                    return;
+                }
+                const knownSchemas = [...new Set(tableCatalog.filter((item) => item.database === requestedDatabase).map((item) => item.schema))];
+                if (!knownSchemas.includes(requestedSchema)) {
+                    addAssistantMessage(`Schema ${requestedSchema} isn’t listed under ${requestedDatabase}. Available schemas: ${knownSchemas.join(', ')}.`);
+                    return;
+                }
+
+                databaseInput.value = requestedDatabase;
+                populateSchemas(requestedDatabase, requestedSchema);
+                schemaInput.value = requestedSchema;
+                selectedTables.clear();
+                const inScope = tableCatalog.filter((item) => item.database === requestedDatabase && item.schema === requestedSchema);
+                let matches;
+                if (explicitTables.length) {
+                    matches = explicitTables.filter((item) => item.database === requestedDatabase && item.schema === requestedSchema && (!requestedPrefix || item.table.startsWith(requestedPrefix)));
+                } else if (requestedPrefix) {
+                    matches = inScope.filter((item) => item.table.startsWith(requestedPrefix));
+                } else if (allTablesRequested || /\btables?\b/i.test(prompt)) {
+                    matches = inScope;
+                } else {
+                    addAssistantMessage('I couldn’t identify table names or a table prefix. Try “all tables under DEMO schema that start with T_MBR.”');
+                    renderTablePicker();
+                    return;
+                }
+
+                matches.forEach((item) => selectedTables.add(item.table));
+                renderTablePicker();
+                if (!matches.length) {
+                    addAssistantMessage(`No tables matched${requestedPrefix ? ` prefix ${requestedPrefix} ` : ' '}in ${requestedDatabase}.${requestedSchema}. Choose another schema or prefix.`);
+                    return;
+                }
+                const filterDescription = requestedPrefix ? `starting with ${requestedPrefix}` : 'in the requested schema';
+                addAssistantMessage(`Selected ${matches.length} table${matches.length === 1 ? '' : 's'} ${filterDescription} in ${requestedDatabase}.${requestedSchema}. Review the selections, choose the target role and privilege, then add permissions.`);
+            };
+            document.getElementById('applyAssistantRequest').addEventListener('click', applyNaturalLanguageSelection);
+            document.getElementById('assistantPrompt').addEventListener('keydown', (event) => {
+                if (event.key === 'Enter' && !event.shiftKey) {
+                    event.preventDefault();
+                    applyNaturalLanguageSelection();
+                }
+            });
+            document.getElementById('useAssistantExample').addEventListener('click', () => {
+                document.getElementById('assistantPrompt').value = 'Add all tables under DEMO schema that start with T_MBR';
+                document.getElementById('assistantPrompt').focus();
+            });
+
             const formValues = () => {
                 const values = new FormData(document.getElementById('permissionForm'));
-                let table = String(values.get('table') || '').trim().toUpperCase().replace(/\s+/g, '_');
-                if (table && !table.startsWith('T_')) table = `T_${table}`;
-                return { database: String(values.get('database') || '').trim().toUpperCase(), schema: String(values.get('schema') || '').trim().toUpperCase(), table, role: String(values.get('role') || '').trim().toUpperCase(), privilege: String(values.get('privilege') || 'SELECT').toUpperCase(), endDate: String(values.get('endDate') || ''), reason: String(values.get('reason') || '').trim() };
+                return {
+                    database: String(values.get('database') || '').trim().toUpperCase(),
+                    schema: String(values.get('schema') || '').trim().toUpperCase(),
+                    role: String(values.get('role') || '').trim().toUpperCase(),
+                    privilege: String(values.get('privilege') || 'SELECT').toUpperCase(),
+                    endDate: String(values.get('endDate') || ''),
+                    reason: String(values.get('reason') || '').trim()
+                };
+            };
+            const normalizeTableName = (table) => {
+                const normalizedTable = String(table || '').trim().toUpperCase().replace(/\s+/g, '_');
+                return normalizedTable.startsWith('T_') ? normalizedTable : `T_${normalizedTable}`;
+            };
+            const createPermission = (values, table) => {
+                return {
+                    database: String(values.database || '').trim().toUpperCase(),
+                    schema: String(values.schema || '').trim().toUpperCase(),
+                    table: normalizeTableName(table),
+                    role: String(values.role || '').trim().toUpperCase(),
+                    privilege: String(values.privilege || 'SELECT').trim().toUpperCase(),
+                    endDate: String(values.endDate || ''),
+                    reason: String(values.reason || '').trim(),
+                    status: 'ACTIVE'
+                };
+            };
+            const addPermissions = (records) => {
+                let nextId = Math.max(0, ...state.permissions.map((item) => Number(item.id) || 0));
+                records.forEach((record) => {
+                    record.id = ++nextId;
+                    state.permissions.push(record);
+                    addAudit('GRANT', record);
+                });
+                render();
             };
             document.getElementById('permissionForm').addEventListener('submit', (event) => {
                 event.preventDefault();
-                const record = formValues();
-                record.id = Math.max(0, ...state.permissions.map((item) => Number(item.id) || 0)) + 1;
-                record.status = 'ACTIVE';
-                state.permissions.push(record);
-                addAudit('GRANT', record);
-                render();
+                const values = formValues();
+                const tables = [...selectedTables];
+                if (!tables.length) {
+                    toast('Select at least one table from the table list.');
+                    document.getElementById('tablePickerToggle').focus();
+                    return;
+                }
+                const records = tables.map((table) => createPermission(values, table));
+                addPermissions(records);
                 event.target.reset();
                 document.getElementById('databaseInput').value = 'SALES_PROD';
-                document.getElementById('schemaInput').value = 'ANALYTICS';
+                populateSchemas('SALES_PROD', 'ANALYTICS');
+                selectedTables.clear();
+                document.getElementById('tablePickerSearch').value = '';
+                renderTablePicker();
                 document.getElementById('sqlPreview').hidden = true;
-                toast(`Permission added for ${record.table} → ${record.role}.`);
+                toast(`${records.length} permission${records.length === 1 ? '' : 's'} added for ${values.role}.`);
             });
             document.getElementById('previewSql').addEventListener('click', () => {
-                const record = formValues();
-                document.getElementById('sqlPreview').textContent = `-- SQL preview for review\nGRANT ${record.privilege} ON TABLE ${record.database || 'DATABASE'}.${record.schema || 'SCHEMA'}.${record.table || 'T_TABLE'} TO ROLE ${record.role || 'ROLE_NAME'};`;
+                const values = formValues();
+                const tables = [...selectedTables];
+                if (!tables.length) {
+                    toast('Select one or more tables to preview the grant.');
+                    return;
+                }
+                document.getElementById('sqlPreview').textContent = tables.map((table) => `GRANT ${values.privilege} ON TABLE ${values.database || 'DATABASE'}.${values.schema || 'SCHEMA'}.${table} TO ROLE ${values.role || 'ROLE_NAME'};`).join('\n');
                 document.getElementById('sqlPreview').hidden = false;
+            });
+
+            let pendingImportRows = [];
+            const parseCsv = (text) => {
+                const rows = [];
+                let row = [];
+                let value = '';
+                let quoted = false;
+                const input = text.replace(/^\uFEFF/, '');
+                for (let index = 0; index < input.length; index += 1) {
+                    const char = input[index];
+                    if (char === '"' && quoted && input[index + 1] === '"') { value += '"'; index += 1; }
+                    else if (char === '"') quoted = !quoted;
+                    else if (char === ',' && !quoted) { row.push(value); value = ''; }
+                    else if ((char === '\n' || char === '\r') && !quoted) {
+                        if (char === '\r' && input[index + 1] === '\n') index += 1;
+                        row.push(value); value = '';
+                        if (row.some((cell) => String(cell).trim())) rows.push(row);
+                        row = [];
+                    } else value += char;
+                }
+                row.push(value);
+                if (row.some((cell) => String(cell).trim())) rows.push(row);
+                if (!rows.length) return [];
+                const headers = rows.shift().map((header) => String(header).trim().toLowerCase().replace(/[\s-]+/g, '_'));
+                return rows.map((cells) => Object.fromEntries(headers.map((header, index) => [header, cells[index] ?? ''])));
+            };
+            const normalizeImportRow = (row, index) => {
+                const normalized = {};
+                Object.entries(row || {}).forEach(([key, value]) => { normalized[String(key).trim().toLowerCase().replace(/[\s-]+/g, '_')] = value; });
+                const pick = (...keys) => {
+                    for (const key of keys) if (normalized[key] !== undefined && String(normalized[key]).trim() !== '') return String(normalized[key]).trim();
+                    return '';
+                };
+                const table = pick('table_name', 'table');
+                const record = {
+                    database: pick('database_name', 'database').toUpperCase(),
+                    schema: pick('schema_name', 'schema').toUpperCase(),
+                    table: normalizeTableName(table),
+                    role: pick('role_name', 'role').toUpperCase(),
+                    privilege: (pick('permission_type', 'privilege', 'permission') || 'SELECT').toUpperCase(),
+                    endDate: pick('effective_end_date', 'end_date', 'access_end_date'),
+                    reason: pick('description', 'reason', 'business_justification'),
+                    sourceRow: index + 2
+                };
+                const errors = [];
+                ['database', 'schema', 'table', 'role'].forEach((field) => { if (!record[field]) errors.push(`Missing ${field}`); });
+                if (!['SELECT', 'INSERT', 'UPDATE', 'DELETE', 'ALL'].includes(record.privilege)) errors.push('Invalid privilege');
+                if (record.endDate && Number.isNaN(Date.parse(record.endDate))) errors.push('Invalid end date');
+                record.errors = errors;
+                return record;
+            };
+            const renderImportPreview = () => {
+                const validRows = pendingImportRows.filter((row) => row.errors.length === 0);
+                const invalidRows = pendingImportRows.length - validRows.length;
+                document.getElementById('importSummary').innerHTML = `<span class="import-success">${validRows.length} valid row${validRows.length === 1 ? '' : 's'}</span>${invalidRows ? ` · <span class="import-error">${invalidRows} row${invalidRows === 1 ? '' : 's'} need attention</span>` : ' · All rows ready to import'}`;
+                document.getElementById('importPreviewRows').innerHTML = pendingImportRows.slice(0, 100).map((row) => `<tr><td>${safe(row.database || '—')}</td><td>${safe(row.schema || '—')}</td><td>${safe(row.table || '—')}</td><td>${safe(row.role || '—')}</td><td>${safe(row.privilege)}</td><td class="${row.errors.length ? 'import-error' : 'import-success'}">${safe(row.errors.join(', ') || 'Ready')}</td></tr>`).join('');
+                document.getElementById('importPreviewContainer').hidden = pendingImportRows.length === 0;
+                document.getElementById('importPermissions').disabled = validRows.length === 0;
+            };
+            document.getElementById('permissionFile').addEventListener('change', async (event) => {
+                const file = event.target.files?.[0];
+                if (!file) return;
+                try {
+                    const extension = file.name.split('.').pop().toLowerCase();
+                    let rows;
+                    if (extension === 'csv') rows = parseCsv(await file.text());
+                    else if (['xlsx', 'xls'].includes(extension) && window.XLSX) {
+                        const workbook = XLSX.read(await file.arrayBuffer(), { type: 'array', cellDates: true });
+                        const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+                        rows = XLSX.utils.sheet_to_json(firstSheet, { defval: '', raw: false });
+                    } else if (['xlsx', 'xls'].includes(extension)) {
+                        throw new Error('Excel reader could not be loaded. Save the workbook as CSV and upload it again.');
+                    } else throw new Error('Choose an Excel workbook (.xlsx/.xls) or CSV file.');
+                    pendingImportRows = rows.map(normalizeImportRow);
+                    if (!pendingImportRows.length) throw new Error('The selected file contains no data rows.');
+                    renderImportPreview();
+                } catch (error) {
+                    pendingImportRows = [];
+                    renderImportPreview();
+                    document.getElementById('importSummary').innerHTML = `<span class="import-error">${safe(error.message || 'Unable to read this file.')}</span>`;
+                }
+            });
+            document.getElementById('importPermissions').addEventListener('click', () => {
+                const rows = pendingImportRows.filter((row) => row.errors.length === 0);
+                const records = rows.map((row) => createPermission(row, row.table));
+                addPermissions(records);
+                document.getElementById('permissionFile').value = '';
+                pendingImportRows = [];
+                renderImportPreview();
+                document.getElementById('importSummary').textContent = 'Import complete. Select another workbook or CSV to continue.';
+                toast(`${records.length} permission${records.length === 1 ? '' : 's'} imported successfully.`);
+            });
+            document.getElementById('clearImport').addEventListener('click', () => {
+                document.getElementById('permissionFile').value = '';
+                pendingImportRows = [];
+                renderImportPreview();
+                document.getElementById('importSummary').textContent = 'Expected columns: database_name, schema_name, table_name, role_name, permission_type, effective_end_date, description';
+            });
+            document.getElementById('downloadImportTemplate').addEventListener('click', () => {
+                const templateRows = [
+                    ['database_name', 'schema_name', 'table_name', 'role_name', 'permission_type', 'effective_end_date', 'description'],
+                    ['SALES_PROD', 'ANALYTICS', 'T_FACT_SALES', 'ANALYST_ROLE', 'SELECT', '', 'Sales analysis access'],
+                    ['SALES_PROD', 'REPORTS', 'T_MARGIN_REPORT', 'FINANCE_ROLE', 'SELECT', '2027-12-31', 'Margin reporting access']
+                ];
+                let blob;
+                let filename;
+                if (window.XLSX) {
+                    const workbook = XLSX.utils.book_new();
+                    const worksheet = XLSX.utils.aoa_to_sheet(templateRows);
+                    XLSX.utils.book_append_sheet(workbook, worksheet, 'Permissions');
+                    blob = new Blob([XLSX.write(workbook, { bookType: 'xlsx', type: 'array' })], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+                    filename = 'snowguard-permission-template.xlsx';
+                } else {
+                    const csv = templateRows.map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+                    blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+                    filename = 'snowguard-permission-template.csv';
+                }
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = filename;
+                link.click();
+                URL.revokeObjectURL(link.href);
             });
             document.getElementById('runDryRun').addEventListener('click', () => {
                 const active = state.permissions.filter((item) => item.status === 'ACTIVE');
@@ -661,6 +1045,15 @@
                 render();
                 document.getElementById('dryRunResult').replaceChildren();
                 document.getElementById('sqlPreview').hidden = true;
+                selectedTables.clear();
+                databaseInput.value = 'SALES_PROD';
+                populateSchemas('SALES_PROD', 'ANALYTICS');
+                document.getElementById('assistantPrompt').value = '';
+                document.getElementById('assistantMessages').innerHTML = '<div class="assistant-message">Try: “Add all tables under DEMO schema that start with T_MBR.”</div>';
+                document.getElementById('permissionFile').value = '';
+                pendingImportRows = [];
+                renderImportPreview();
+                renderTablePicker();
                 toast('Workspace restored to its starting state.');
             });
 
@@ -683,8 +1076,17 @@
             document.getElementById('signOut').addEventListener('click', () => {
                 state = cloneSeed();
                 render();
+                selectedTables.clear();
                 document.getElementById('dryRunResult').replaceChildren();
                 document.getElementById('sqlPreview').hidden = true;
+                document.getElementById('assistantPrompt').value = '';
+                document.getElementById('assistantMessages').innerHTML = '<div class="assistant-message">Try: “Add all tables under DEMO schema that start with T_MBR.”</div>';
+                document.getElementById('permissionFile').value = '';
+                pendingImportRows = [];
+                databaseInput.value = 'SALES_PROD';
+                populateSchemas('SALES_PROD', 'ANALYTICS');
+                renderImportPreview();
+                renderTablePicker();
                 document.getElementById('appShell').hidden = true;
                 document.getElementById('loginScreen').hidden = false;
                 document.getElementById('loginError').textContent = '';
